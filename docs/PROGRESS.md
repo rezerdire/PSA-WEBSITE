@@ -41,3 +41,7 @@ The user approved Laravel, Blade, Tailwind, Livewire, Alpine, Vite and GSAP as t
 The homepage now includes a dedicated mission, vision and shared values section using the wording supplied by the user.
 
 The homepage's below-hero sections were redesigned around approved society imagery, the user-supplied mission and vision, journal and historical event content, and a contact section. The 2026 items are presented as historical; contact details, office hours, image consent and publication rights still require confirmation.
+
+## Vercel container configuration
+
+The repository includes a FrankenPHP container configuration for Vercel and builds Vite assets into the image. The default array session and cache stores and synchronous queue are intended only for a stateless homepage preview; persistent sessions, cache, queues and uploads require external services before those features are deployed. Set a stable secret `APP_KEY` and the appropriate `APP_URL` in each Vercel environment. Production database migrations must be run separately with explicit approval.
