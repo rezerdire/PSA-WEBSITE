@@ -1,0 +1,15 @@
+.git
+.vercel
+.env
+.env.*
+!.env.example
+node_modules
+vendor
+public/build
+public/hot
+public/storage
+public/video/OR_HERO_SECTION.mp4
+storage/logs
+storage/framework/cache
+storage/framework/sessions
+storage/framework/views
