@@ -17,9 +17,9 @@
 </head>
 <body class="pb-[calc(4.75rem+env(safe-area-inset-bottom))] min-[901px]:pb-0">
     <a class="fixed left-4 top-4 z-[100] bg-[var(--surface)] px-4 py-3 text-[var(--ink)] sr-only focus:not-sr-only" href="#main">Skip to main content</a>
-    <x-site-header />
+    <x-navigation.header />
     <main id="main">{{ $slot }}</main>
-    <x-site-footer />
-    <x-mobile-navigation />
+    <x-shared.footer />
+    <x-navigation.mobile />
 </body>
 </html>

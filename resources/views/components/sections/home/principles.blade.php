@@ -1,16 +1,16 @@
 <section class="bg-[var(--page)] pb-20 sm:pb-28" aria-label="Mission, vision and shared values">
     <div class="mx-auto grid w-[min(1200px,calc(100%-2rem))] gap-4 lg:grid-cols-12">
-        <article class="rounded-[1.5rem] bg-[#0f4b5d] p-7 text-white shadow-[0_18px_45px_rgba(15,75,93,.16)] sm:p-10 lg:col-span-7" data-home-reveal="left">
+        <article class="rounded-md bg-[#0f4b5d] p-7 text-white shadow-[0_18px_45px_rgba(15,75,93,.16)] sm:p-10 lg:col-span-7" data-home-reveal="left">
             <h2 class="text-2xl font-semibold">Mission</h2>
             <h3 class="mt-8 text-[clamp(2rem,3.5vw,3.5rem)] leading-[1.1] font-medium tracking-[-.035em]">Our Purpose</h3>
             <p class="mt-5 max-w-2xl text-base leading-[1.8] text-[#edf6ff] sm:text-lg">To promote and maintain a community of responsible anesthesiologists who can practice safe and quality anesthesia care in the pursuit of serving the interests of its members, their patients, and the nation.</p>
         </article>
-        <article class="rounded-[1.5rem] border border-[var(--line)] bg-[var(--card-warm)] p-7 sm:p-10 lg:col-span-5" data-home-reveal="right">
+        <article class="rounded-md border border-[var(--line)] bg-[var(--card-warm)] p-7 sm:p-10 lg:col-span-5" data-home-reveal="right">
             <h2 class="text-2xl font-semibold">Vision</h2>
             <h3 class="mt-8 text-[clamp(2rem,3.5vw,3.5rem)] leading-[1.1] font-medium tracking-[-.035em]">Our Future</h3>
             <p class="mt-5 text-base leading-[1.8] text-[var(--muted)] sm:text-lg">A Society that envisions Filipino anesthesiologists as world-class professionals pursuing the PSA Mission with a deep sense of fulfillment and pride.</p>
         </article>
-        <div class="rounded-[1.5rem] border border-[var(--line)] bg-[var(--surface)] p-7 sm:p-10 lg:col-span-12" data-home-reveal>
+        <div class="rounded-md border border-[var(--line)] bg-[var(--surface)] p-7 sm:p-10 lg:col-span-12" data-home-reveal>
             <div class="grid gap-7 lg:grid-cols-[.7fr_2.3fr] lg:gap-12">
                 <h2 class="text-2xl font-semibold">Shared Values</h2>
                 <ul class="grid gap-6 sm:grid-cols-3" data-home-stagger>

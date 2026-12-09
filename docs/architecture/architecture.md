@@ -68,12 +68,13 @@ resources/
 │   └── animations/
 └── views/
     ├── components/
-    │   ├── layouts/
-    │   ├── ui/
-    │   ├── navigation/
-    │   └── sections/
-    ├── pages/{feature}/
-    └── livewire/{feature}/
+    │   ├── layouts/             # page layouts
+    │   ├── navigation/          # headers and navigation
+    │   ├── sections/{feature}/  # feature-specific page sections
+    │   ├── shared/              # site-wide components
+    │   └── ui/                  # reusable primitives when needed
+    ├── pages/                   # route-level views
+    └── livewire/{feature}/      # Livewire views when needed
 
 tests/
 ├── Feature/{Feature}/
