@@ -15,6 +15,11 @@ Load only documents relevant to the current task.
 - [Requirements](product/requirements.md) — quality and functional requirements.
 - [Content Inventory](product/content_inventory.md) — content and approval status.
 
+## Features
+- [Admin](feature/admin.md) — account provisioning, access and event management.
+- [Featured events](feature/featured-events.md) — event publishing, posters and production prerequisites.
+- [Admin merge resolution](feature/admin-merge.md) — integration decisions and deployment prerequisites.
+
 ## Planning
 - [Roadmap](planning/roadmap.md) — phases and priorities.
 - [Progress](planning/progress.md) — milestones, verification, blockers.
