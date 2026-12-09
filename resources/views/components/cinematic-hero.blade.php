@@ -24,7 +24,7 @@
                 <p class="mx-auto max-w-[34rem] text-[clamp(1.05rem,1.4vw,1.2rem)] leading-[1.7] text-[#eef6fd]">Connecting our profession in the pursuit of better care.</p>
             </div>
         </div>
-        <div class="absolute bottom-[max(1.3rem,env(safe-area-inset-bottom))] left-1/2 z-20 flex w-[min(1200px,calc(100%-3rem))] -translate-x-1/2 items-center justify-between gap-4 text-xs max-[600px]:w-[calc(100%-2rem)]">
+        <div class="absolute bottom-[calc(5.5rem+env(safe-area-inset-bottom))] left-1/2 z-20 flex w-[min(1200px,calc(100%-3rem))] -translate-x-1/2 items-center justify-between gap-4 text-xs min-[901px]:bottom-[max(1.3rem,env(safe-area-inset-bottom))] max-[600px]:w-[calc(100%-2rem)]">
             <span class="cinematic-scroll flex items-center gap-2" aria-hidden="true">Scroll to explore <span>↓</span></span>
             <a class="inline-flex min-h-11 items-center underline underline-offset-4" href="#about">Skip cinematic introduction</a>
         </div>

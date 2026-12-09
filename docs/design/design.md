@@ -41,4 +41,5 @@
 ## Interaction
 - Reuse shared layouts and UI components.
 - Persist theme preference; otherwise follow system preference.
+- Mobile quick navigation uses a fixed, safe-area-aware icon bar; the header menu retains the complete navigation.
 - Follow `../architecture/architecture.md` for stack boundaries.
