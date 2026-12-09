@@ -41,5 +41,6 @@
 ## Interaction
 - Reuse shared layouts and UI components.
 - Persist theme preference; otherwise follow system preference.
+- Desktop header dropdowns open on mouse hover as well as activation; touch and keyboard navigation remain available.
 - Mobile quick navigation uses a fixed, safe-area-aware icon bar; the header menu retains the complete navigation.
 - Follow `../architecture/architecture.md` for stack boundaries.

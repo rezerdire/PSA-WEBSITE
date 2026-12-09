@@ -13,11 +13,22 @@ Alpine.data('siteNavigation', () => ({
     follow(event) {
         if (this.mobile.matches && event.target.closest('a')) this.$el.open = false;
     },
+    openOnHover(event) {
+        if (!this.mobile.matches && event.pointerType === 'mouse') event.currentTarget.open = true;
+    },
+    closeOnLeave(event) {
+        const dropdown = event.currentTarget;
+        if (!this.mobile.matches && event.pointerType === 'mouse' && !dropdown.contains(document.activeElement)) dropdown.open = false;
+    },
+    closeOnBlur(event) {
+        const dropdown = event.currentTarget;
+        if (!this.mobile.matches && !dropdown.contains(event.relatedTarget) && !dropdown.matches(':hover')) dropdown.open = false;
+    },
     escape(event) {
-        const dropdown = event.target.closest('.nav-dropdown[open]');
+        const dropdown = event.target.closest('.nav-dropdown[open]') || this.$el.querySelector('.nav-dropdown[open]:hover');
         if (dropdown) {
             dropdown.open = false;
-            dropdown.querySelector('summary').focus();
+            if (dropdown.contains(event.target)) dropdown.querySelector('summary').focus();
         } else if (this.mobile.matches && this.$el.open) {
             this.$el.open = false;
             this.$el.querySelector('summary').focus();
