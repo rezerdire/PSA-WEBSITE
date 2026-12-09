@@ -35,6 +35,22 @@ Alpine.store('theme', {
     },
 });
 
+Alpine.data('posterViewer', () => ({
+    src: '',
+    alt: '',
+    opener: null,
+    open(event) {
+        this.opener = event.currentTarget;
+        this.src = this.opener.href;
+        this.alt = this.opener.dataset.posterAlt;
+        this.$nextTick(() => this.$refs.dialog.showModal());
+    },
+    restoreFocus() {
+        this.opener?.focus();
+        this.src = '';
+    },
+}));
+
 Livewire.start();
 
 const hero = document.querySelector('.cinematic-hero');

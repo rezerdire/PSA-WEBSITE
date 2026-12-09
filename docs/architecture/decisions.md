@@ -18,6 +18,11 @@
 - Follow `architecture.md` for implementation standards.
 - No competing frameworks without approval.
 
+## Featured events
+- Approved a database-backed homepage events section, with draft, published and archived states and administrator-managed posters.
+- Approved an explicit administrator role, rate-limited login, shared database sessions and private S3-compatible poster storage for this feature. Production services and credentials must be provisioned separately.
+- Approved the Laravel S3 filesystem adapter and PHP image extensions for uncropped poster variants.
+
 ## Pending
 - Content and functional requirements.
 - Authentication, authorization, and admin roles.

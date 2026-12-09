@@ -5,13 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="description" content="The Philippine Society of Anesthesiologists brings anesthesiologists together in the pursuit of safe, quality anesthesia care.">
     <title>Philippine Society of Anesthesiologists</title>
-    <script>
-        try {
-            const theme = localStorage.getItem('psa-theme');
-            if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
-            else if (window.matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark';
-        } catch {}
-    </script>
+    <x-theme-initializer />
     @livewireScriptConfig
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>

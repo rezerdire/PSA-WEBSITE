@@ -1,6 +1,6 @@
 FROM dunglas/frankenphp:1-php8.4-bookworm AS base
 RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
-    && install-php-extensions intl zip pdo_mysql
+    && install-php-extensions intl zip pdo_mysql gd exif
 WORKDIR /app
 
 FROM base AS dependencies
@@ -30,8 +30,10 @@ ENV PORT=80 \
     APP_DEBUG=false \
     TRUSTED_PROXIES=* \
     LOG_CHANNEL=stderr \
-    CACHE_STORE=array \
-    SESSION_DRIVER=array \
+    CACHE_STORE=database \
+    SESSION_DRIVER=database \
+    EVENT_POSTERS_DISK=s3 \
+    LIVEWIRE_TEMPORARY_FILE_UPLOAD_DISK=s3 \
     QUEUE_CONNECTION=sync
 USER www-data
 CMD ["frankenphp", "run", "--config", "/etc/frankenphp/Caddyfile"]
