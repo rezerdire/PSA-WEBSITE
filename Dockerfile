@@ -28,6 +28,7 @@ RUN setcap CAP_NET_BIND_SERVICE=+eip /usr/local/bin/frankenphp \
 ENV PORT=80 \
     APP_ENV=production \
     APP_DEBUG=false \
+    TRUSTED_PROXIES=* \
     LOG_CHANNEL=stderr \
     CACHE_STORE=array \
     SESSION_DRIVER=array \
