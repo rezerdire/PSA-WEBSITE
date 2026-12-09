@@ -26,9 +26,10 @@ Alpine.data('siteNavigation', () => ({
 }));
 
 Alpine.store('theme', {
-    get dark() { return document.documentElement.dataset.theme === 'dark'; },
+    dark: document.documentElement.dataset.theme === 'dark',
     toggle() {
         const theme = this.dark ? 'light' : 'dark';
+        this.dark = theme === 'dark';
         document.documentElement.dataset.theme = theme;
         try { localStorage.setItem('psa-theme', theme); } catch {}
     },
