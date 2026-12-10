@@ -1,10 +1,11 @@
+@props(['title' => 'Philippine Society of Anesthesiologists'])
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="description" content="The Philippine Society of Anesthesiologists brings anesthesiologists together in the pursuit of safe, quality anesthesia care.">
-    <title>Philippine Society of Anesthesiologists</title>
+    <title>{{ $title }}</title>
     <x-shared.theme-initializer />
     @livewireScriptConfig
     @vite(['resources/css/app.css', 'resources/js/app.js'])

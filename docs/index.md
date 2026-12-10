@@ -18,6 +18,7 @@ Load only documents relevant to the current task.
 ## Features
 - [Admin](feature/admin.md) — account provisioning, access and event management.
 - [Featured events](feature/featured-events.md) — event publishing, posters and production prerequisites.
+- [Annual convention](feature/annual-convention.md) — portal content and integration boundaries.
 - [Admin merge resolution](feature/admin-merge.md) — integration decisions and deployment prerequisites.
 
 ## Planning

@@ -9,7 +9,7 @@
             <span>About</span>
         </a>
 
-        <a class="flex min-h-14 min-w-11 flex-col items-center justify-center gap-1 rounded-xl text-xs font-semibold hover:bg-[var(--soft)] focus-visible:outline-offset-[-3px]" href="https://www.psa-inc.org/AnnualConvention2026">
+        <a class="flex min-h-14 min-w-11 flex-col items-center justify-center gap-1 rounded-xl text-xs font-semibold hover:bg-[var(--soft)] focus-visible:outline-offset-[-3px]" href="{{ route('convention.show') }}" @if(request()->routeIs('convention.show')) aria-current="page" @endif>
             <svg class="h-5 w-5 fill-none stroke-current stroke-[1.8]" aria-hidden="true" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>
             <span>Convention</span>
         </a>

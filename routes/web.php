@@ -8,6 +8,8 @@ use App\Models\Event;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
+Route::view('/annual-convention', 'pages.annual-convention', ['convention' => config('convention')])->name('convention.show');
+Route::view('/annual-convention/scientific-program', 'pages.scientific-program', ['convention' => config('convention')])->name('convention.program');
 Route::get('/event-posters/{event}/{variant}', EventPosterController::class)->name('events.poster');
 Route::get('/admin/login', [AdminAuthController::class, 'create'])->name('admin.login');
 Route::post('/admin/login', [AdminAuthController::class, 'store'])->name('admin.login.store');
