@@ -9,21 +9,21 @@ class EventPolicy
 {
     public function viewAny(User $user): bool
     {
-        return (bool) $user->is_admin;
+        return true;
     }
 
     public function create(User $user): bool
     {
-        return (bool) $user->is_admin;
+        return true;
     }
 
     public function update(User $user, Event $event): bool
     {
-        return (bool) $user->is_admin;
+        return true;
     }
 
     public function delete(User $user, Event $event): bool
     {
-        return (bool) $user->is_admin;
+        return true;
     }
 }
