@@ -10,7 +10,8 @@ return [
     'dates' => 'November 25–27, 2026',
     'venue' => 'Marriott Grand Ballroom',
     'location' => 'Pasay City',
-    'evaluation_url' => 'https://www.psa-inc.org/AnnualConvention2026/Evaluation',
+    'evaluation_form_url' => env('ANNUAL_CONVENTION_EVALUATION_FORM_URL'),
+    'evaluation_responses_csv_url' => env('ANNUAL_CONVENTION_EVALUATION_RESPONSES_CSV_URL'),
     'program_images' => [
         ['path' => 'images/annual-convention/ScientificProgram1.png', 'label' => 'Workshops & forums', 'alt' => 'Convention workshops, forums, and organizing committee', 'width' => 6250, 'height' => 3795],
         ['path' => 'images/annual-convention/ScientificProgram2.png', 'label' => 'Scientific sessions', 'alt' => 'Scientific session schedule for November 25 to 27, 2026', 'width' => 6250, 'height' => 3795],

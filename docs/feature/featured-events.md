@@ -20,6 +20,6 @@ Production requires a durable external MySQL database and private S3-compatible 
 
 The container installs PHP GD and EXIF and the application uses Laravel's S3 adapter. Keep the bucket private. Configure its CORS to allow the application origin to make Livewire temporary-upload requests, and configure the `livewire-tmp/` lifecycle to expire temporary uploads after 24 hours. Confirm access policies, HTTPS, backups and costs with the infrastructure owner.
 
-After approval and database backup, run `php artisan migrate --force` once as a controlled release step, not at container startup. Provision each administrator from an authorized environment connected to that database with `php artisan events:create-admin`; the command prompts for the password without displaying it. Do not expose this command as a public endpoint. Configure database and bucket credentials before deploying this feature; the old stateless Vercel defaults cannot support it.
+After approval and database backup, run `php artisan migrate --force` once as a controlled release step, not at container startup. Provision each administrator from an authorized environment connected to that database with `php artisan make:filament-user --panel=admin`. Do not expose this command as a public endpoint. Configure database and bucket credentials before deploying this feature; the old stateless Vercel defaults cannot support it.
 
 Locally, `.env.example` uses the private `local` disk for posters and Livewire temporary files. Tests use an isolated in-memory SQLite database and fake storage.

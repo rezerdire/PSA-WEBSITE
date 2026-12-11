@@ -11,7 +11,7 @@ class EventPosterController extends Controller
 {
     public function __invoke(Request $request, Event $event, string $variant): StreamedResponse
     {
-        abort_unless($event->status === 'published' || $request->user()?->is_admin, 404);
+        abort_unless($event->status === 'published' || $request->user() !== null, 404);
         $path = match ($variant) {
             'display' => $event->poster_display_path,
             'original' => $event->poster_path,

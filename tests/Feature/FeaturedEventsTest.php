@@ -38,7 +38,6 @@ test('poster files are public only for published events or administrators', func
     $this->get($url)->assertNotFound();
     $this->actingAs(User::factory()->create())->get($url)->assertNotFound();
     $admin = User::factory()->create();
-    $admin->forceFill(['is_admin' => true])->save();
     $this->actingAs($admin)->get($url)->assertOk()->assertHeader('Cache-Control', 'no-store, private');
     $this->get(route('events.poster', ['event' => $event, 'variant' => 'invalid']))->assertNotFound();
     $event->update(['status' => 'published']);

@@ -1,36 +1,23 @@
 # Admin feature
 
-## Context
-
-Authorized PSA administrators use the administration area to manage homepage events and programs. The current implementation provides event publishing only; other administrative capabilities and roles have not been approved.
-
 ## Access and accounts
 
-- Sign in at `/admin/login`; successful sign-in normally opens `/admin`. The sidebar links to the dashboard and `/admin/events`. Administrators can switch between light and dark mode in the header.
-- Only users marked as administrators can access event management. There is no public administrator registration.
-- Create an account from an authorized terminal connected to the intended database:
+Authorized administrators sign in at `/admin/login` to use the Filament administration panel at `/admin`. The panel provides event management and a unified convention attendee workspace for certificate activity. There is no public administrator registration.
 
-  ```bash
-  php artisan events:create-admin
-  ```
+Create an administrator from an authorized terminal connected to the intended database:
 
-  The command prompts for a name, unique email address, and password of at least 12 characters. It does not display the password while it is entered.
-- Failed sign-in attempts are limited by email address and client IP. Signing out invalidates the session.
+```bash
+php artisan make:filament-user --panel=admin
+```
 
-## Event management
+The command prompts for a name, unique email address, and password. It creates a normal record in the application's `users` table; no separate administrator table or `is_admin` flag is required. Local accounts exist only in their configured database.
 
-Administrators can create and edit events, upload or replace posters, feature and order events, change their publication status, and delete events. Only published events appear on the public homepage. See [featured events](featured-events.md) for fields, poster requirements, publication behavior, and production storage configuration.
+## Management
 
-## Local and production setup
+Administrators can create and update events, manage their publication status, feature and order them, upload posters, and remove events. Poster files use the existing private event-poster storage. Only published events appear on the public homepage; see [featured events](featured-events.md).
 
-For local testing, configure `.env` to point to the intended local database, run `php artisan migrate`, create an administrator, and start the application with `php artisan serve`.
+The unified convention attendee screen supports editing member and nonmember records, importing CSV files, preparing certificates, and reviewing successful and failed certificate activity from each attendee row. See [Annual convention](annual-convention.md) for import and matching limitations.
 
-A local account exists only in its local database. Production requires a configured external database and private object storage; its administrator must be provisioned from an authorized environment connected to the production database. Production migrations require approval, a backup, and a controlled release step. Never commit credentials or share passwords.
+## Deployment
 
-## Implementation and verification
-
-- Authentication: `app/Http/Controllers/AdminAuthController.php` and `resources/views/pages/admin/login.blade.php`.
-- Account provisioning: `app/Console/Commands/CreateEventAdmin.php`.
-- Event authorization: `app/Policies/EventPolicy.php`.
-- Event management: `app/Livewire/Admin/Events/ManageEvents.php` and `resources/views/livewire/admin/events/manage-events.blade.php`.
-- Relevant tests: `tests/Feature/EventAdminAuthTest.php` and `tests/Feature/ManageEventsTest.php`.
+Configure the intended database and private poster storage. Back up the database before migrations or imports; do not run `migrate:fresh` against real data. Filament assets are published by Composer's post-autoload hook; `php artisan filament:assets` can publish them manually. Never commit credentials or share passwords.
