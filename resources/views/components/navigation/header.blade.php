@@ -1,7 +1,7 @@
 <header class="site-header sticky top-[max(.6rem,env(safe-area-inset-top))] z-50 mx-auto mt-4 -mb-24 w-[min(1200px,calc(100%-2rem))] max-[600px]:w-[calc(100%-1rem-env(safe-area-inset-left)-env(safe-area-inset-right))]">
-    <div class="flex min-h-[68px] items-center gap-3 rounded-md border border-white/65 bg-[var(--nav)] p-2 text-[var(--ink)] shadow-[0_8px_28px_rgba(25,64,101,.12)] backdrop-blur-xl">
+    <div class="flex min-h-[68px] items-center gap-3 rounded-3xl border border-white/65 bg-[var(--nav)] p-2 text-[var(--ink)] shadow-[0_8px_28px_rgba(25,64,101,.12)] backdrop-blur-xl">
         <a class="mr-auto flex items-center gap-2 text-[.7rem] leading-tight whitespace-nowrap" href="{{ url('/') }}" aria-label="Philippine Society of Anesthesiologists home">
-            <img class="h-10 w-10 shrink-0 object-contain min-[901px]:h-12 min-[901px]:w-12" src="{{ asset('images/psa-logo.png') }}" width="48" height="48" alt="">
+            <img class="h-10 w-10 shrink-0 object-contain min-[901px]:h-12 min-[901px]:w-12" src="{{ asset('images/branding/psa-logo.png') }}" width="48" height="48" alt="">
             <span class="max-[390px]:hidden">Philippine Society of<br><strong class="text-sm">Anesthesiologists</strong></span>
         </a>
         <details class="navigation group" x-data="siteNavigation" @click="follow($event)" @keydown.escape.window="escape($event)" open>
@@ -14,9 +14,9 @@
                     <summary class="flex min-h-11 cursor-pointer list-none items-center gap-1 rounded-md px-4 py-3 hover:bg-[var(--soft)] group-open/dropdown:bg-[var(--soft)]">About <svg class="h-4 w-4 fill-none stroke-current stroke-[1.8]" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
                     <div class="rounded-md bg-[var(--soft)] p-2 [&_a]:block [&_a]:rounded-lg [&_a]:p-3 [&_a:hover]:bg-[var(--surface)] min-[901px]:absolute min-[901px]:right-0 min-[901px]:top-full min-[901px]:w-56 min-[901px]:border min-[901px]:border-[var(--line)] min-[901px]:bg-[var(--surface)] min-[901px]:shadow-[var(--shadow)]">
                         <a href="{{ url('/#about') }}">Our mission</a>
-                        <a href="#">Officers and board</a>
+                        <a href="{{ route('office-and-board') }}">Officers and Board</a>
                         <a href="#">Subspecialty & SIG</a>
-                        <a href="#">Chapter Presidents</a>
+                        <a href="{{ route('chapter-presidents') }}">Chapter Presidents</a>
                         <a href="#">Legacy</a>
                         <a href="#">PSA Hymn</a>
                         <a href="{{ url('/#contact') }}">Contact us</a>

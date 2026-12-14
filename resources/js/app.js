@@ -1,4 +1,5 @@
 import { Livewire, Alpine } from '../../vendor/livewire/livewire/dist/livewire.esm';
+document.documentElement.classList.add('js');
 
 Alpine.data('siteNavigation', () => ({
     init() {
@@ -62,7 +63,73 @@ Alpine.data('posterViewer', () => ({
     },
 }));
 
+Alpine.data('leadershipProfiles', () => ({
+    selected: null,
+    opener: null,
+    closing: false,
+    closeTimer: null,
+    profileSections: [
+        { key: 'education_and_training', label: 'Education and training' },
+        { key: 'professional_experience', label: 'Professional experience' },
+        { key: 'certifications', label: 'Certifications' },
+        { key: 'awards', label: 'Awards and achievements' },
+        { key: 'publications', label: 'Research and publications' },
+        { key: 'memberships', label: 'Professional memberships' },
+    ],
+    init() {
+        const dialog = this.$refs.dialog;
+
+        if (!dialog) return;
+
+        dialog.addEventListener('cancel', (event) => {
+            event.preventDefault();
+            this.close();
+        });
+    },
+    sectionItems(key) {
+        return this.selected?.sections?.[key] ?? [];
+    },
+    formatItem(item) {
+        return Object.entries(item)
+            .filter(([key, value]) => !['is_visible', 'sort_order', 'description'].includes(key) && value)
+            .map(([, value]) => value)
+            .join(' · ');
+    },
+    open(opener, officer) {
+        clearTimeout(this.closeTimer);
+        this.opener = opener;
+        this.selected = officer;
+        this.closing = false;
+        this.$nextTick(() => this.$refs.dialog.showModal());
+    },
+    close() {
+        if (this.closing) return;
+        this.closing = true;
+        this.closeTimer = setTimeout(() => {
+            this.$refs.dialog.close();
+            this.restoreFocus();
+        }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 180);
+    },
+    restoreFocus() {
+        this.opener?.focus();
+        this.selected = null;
+        this.opener = null;
+        this.closing = false;
+    },
+}));
+
 Livewire.start();
+const preloader = document.querySelector('[data-psa-preloader]');
+if (preloader) {
+    const finishPreloader = () => {
+        preloader.classList.add('done');
+        preloader.addEventListener('transitionend', () => preloader.remove(), { once: true });
+        window.setTimeout(() => preloader.remove(), 550);
+    };
+
+    window.addEventListener('load', () => window.setTimeout(finishPreloader, 650), { once: true });
+    window.setTimeout(finishPreloader, 4000);
+}
 
 const hero = document.querySelector('.cinematic-hero');
 if (hero) {
@@ -74,5 +141,11 @@ if (hero) {
 if (document.querySelector('[data-home-reveal]')) {
     import('./home-motion.js').then(({ initHomeMotion }) => initHomeMotion()).catch(() => {
         // Content remains visible without the optional motion.
+    });
+}
+
+if (document.querySelector('[data-leadership-motion]')) {
+    import('./leadership-motion.js').then(({ initLeadershipMotion }) => initLeadershipMotion()).catch(() => {
+        // The chart remains available if animation cannot load.
     });
 }

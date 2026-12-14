@@ -5,38 +5,32 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function initCinematicHero(hero) {
     const video = hero.querySelector('.cinematic-video');
+    const toggle = hero.querySelector('[data-cinematic-toggle]');
+    const toggleLabel = toggle?.querySelector('[data-cinematic-toggle-label]');
+    const pauseIcon = toggle?.querySelector('[data-cinematic-pause]');
+    const playIcon = toggle?.querySelector('[data-cinematic-play]');
     const stages = [...hero.querySelectorAll('.cinematic-stage')];
     const media = gsap.matchMedia();
     let disposed = false;
     let failed = false;
-    let targetTime = 0;
     let timeline;
-    let seekTimer;
+    let activeStage = -1;
 
-    function watchSeek() {
-        if (seekTimer) return;
-        seekTimer = setTimeout(() => {
-            seekTimer = undefined;
-            if (video.seeking || Math.abs(video.currentTime - targetTime) > 0.15) onError();
-        }, 3000);
+    function updateVideoControl(paused) {
+        if (!toggle) return;
+
+        toggle.dataset.paused = paused ? 'true' : 'false';
+        toggle.setAttribute('aria-label', paused ? 'Play ambient video' : 'Pause ambient video');
+        toggle.setAttribute('aria-pressed', String(paused));
+        toggleLabel.textContent = paused ? 'Play video' : 'Pause video';
+        pauseIcon.classList.toggle('hidden', paused);
+        playIcon.classList.toggle('hidden', !paused);
     }
-    function seek() {
-        if (failed || !Number.isFinite(video.duration) || video.duration <= 0) return;
-        if (video.seeking) {
-            watchSeek();
-            return;
-        }
-        const target = Math.min(video.duration - 0.04, Math.max(0, targetTime));
-        if (Math.abs(video.currentTime - target) <= 0.015) return;
-        video.currentTime = target;
-        watchSeek();
-    }
-    function onSeeked() {
-        clearTimeout(seekTimer);
-        seekTimer = undefined;
-        seek();
-    }
+
     function setStage(active) {
+        if (activeStage === active) return;
+
+        activeStage = active;
         stages.forEach((stage, index) => {
             const hidden = index !== active;
             stage.inert = hidden;
@@ -44,28 +38,49 @@ export function initCinematicHero(hero) {
             else stage.removeAttribute('aria-hidden');
         });
     }
+
     function restore() {
         hero.classList.remove('is-enhanced');
+        activeStage = -1;
         stages.forEach((stage) => {
             stage.inert = false;
             stage.removeAttribute('aria-hidden');
         });
         gsap.set(stages, { clearProps: 'all' });
     }
+
     function onError() {
         failed = true;
-        clearTimeout(seekTimer);
-        seekTimer = undefined;
         hero.classList.add('is-fallback');
         media.revert();
+        video.pause();
+        toggle.hidden = true;
         restore();
     }
+
+    function toggleVideo() {
+        if (video.paused) {
+            video.play().catch(() => onError());
+            return;
+        }
+
+        video.pause();
+    }
+
     function setup() {
         if (disposed || !Number.isFinite(video.duration) || video.duration <= 0) return;
+
+        video.addEventListener('play', () => updateVideoControl(false));
+        video.addEventListener('pause', () => updateVideoControl(true));
+        toggle?.addEventListener('click', toggleVideo);
+        updateVideoControl(video.paused);
+        video.play().catch(() => onError());
+
         media.add('(prefers-reduced-motion: no-preference)', () => {
+            if (failed) return;
+
             hero.classList.add('is-enhanced');
-            gsap.set(stages[1], { autoAlpha: 0, y: 18 });
-            gsap.set(stages[2], { autoAlpha: 0, y: 18 });
+            gsap.set(stages.slice(1), { autoAlpha: 0, y: 18 });
             setStage(0);
             timeline = gsap.timeline({
                 scrollTrigger: {
@@ -73,46 +88,42 @@ export function initCinematicHero(hero) {
                     start: 'clamp(top top)',
                     end: () => `+=${window.innerHeight * (window.matchMedia('(max-width: 600px)').matches ? 1.2 : 2)}`,
                     pin: true,
-                    scrub: 0.35,
+                    scrub: 0.55,
                     refreshPriority: 1,
                     invalidateOnRefresh: true,
                 },
                 onUpdate() {
-                    const progress = timeline.progress();
-                    targetTime = progress * video.duration;
-                    seek();
-                    setStage(progress < 0.3 ? 0 : progress < 0.65 ? 1 : 2);
+                    setStage(timeline.progress() < 0.45 ? 0 : 1);
                 },
             });
-            timeline.to(stages[0], { autoAlpha: 0, y: -18, duration: 0.08 }, 0.22)
-                .to(stages[1], { autoAlpha: 1, y: 0, duration: 0.08 }, 0.3)
-                .to(stages[1], { autoAlpha: 0, y: -18, duration: 0.08 }, 0.57)
-                .to(stages[2], { autoAlpha: 1, y: 0, duration: 0.08 }, 0.65)
-                .to({}, { duration: 0.27 }, 0.73);
+            timeline.to(stages[0], { autoAlpha: 0, y: -18, duration: 0.16 }, 0.34)
+                .to(stages[1], { autoAlpha: 1, y: 0, duration: 0.16 }, 0.43)
+                .to({}, { duration: 0.57 }, 0.53);
             ScrollTrigger.refresh();
+
             return () => {
                 timeline = null;
                 video.pause();
-                targetTime = 0;
-                seek();
                 restore();
             };
         });
     }
-    video.addEventListener('seeked', onSeeked);
+
     video.addEventListener('error', onError);
     video.addEventListener('loadedmetadata', setup, { once: true });
+
     if (video.readyState >= 1) {
         video.removeEventListener('loadedmetadata', setup);
         setup();
     }
+
     window.addEventListener('pagehide', (event) => {
         if (event.persisted) return;
+
         disposed = true;
         media.revert();
-        clearTimeout(seekTimer);
-        video.removeEventListener('seeked', onSeeked);
         video.removeEventListener('error', onError);
         video.removeEventListener('loadedmetadata', setup);
+        toggle?.removeEventListener('click', toggleVideo);
     }, { once: true });
 }

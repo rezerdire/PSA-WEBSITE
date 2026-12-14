@@ -6,7 +6,7 @@
         </div>
         <div class="grid gap-4 md:grid-cols-12" data-home-grid>
             <a class="group relative flex min-h-[360px] overflow-hidden rounded-md bg-[#102e4a] text-white md:col-span-7 md:row-span-2" href="https://www.psa-inc.org/Membership">
-                <img class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-105" src="{{ asset('images/annual-convention-2025.webp') }}" width="1920" height="1277" loading="lazy" alt="">
+                <img class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-105" src="{{ asset('images/backgrounds/annual-convention-2025.webp') }}" width="1920" height="1277" loading="lazy" alt="">
                 <span class="absolute inset-0 bg-gradient-to-t from-[#071d31] via-[#071d31]/40 to-transparent"></span>
                 <span class="relative mt-auto w-full p-7 sm:p-9"><span class="block text-3xl font-semibold">Membership</span><span class="mt-2 block text-base text-[#edf6ff]">Connect with the society <span aria-hidden="true">↗</span></span></span>
             </a>

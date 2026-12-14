@@ -66,8 +66,8 @@ class EventPosterStorage
         }
 
         $id = (string) Str::uuid();
-        $original = "event-posters/{$id}.{$extension}";
-        $preview = "event-posters/{$id}-display.webp";
+        $original = "events/posters/{$id}.{$extension}";
+        $preview = "events/posters/{$id}-display.webp";
         $disk = Storage::disk(config('filesystems.event_posters_disk'));
         try {
             if (! $disk->put($original, $contents) || ! $disk->put($preview, $webp)) {

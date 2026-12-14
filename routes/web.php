@@ -1,9 +1,16 @@
 <?php
 
+use App\Http\Controllers\ChapterPresidentController;
 use App\Http\Controllers\ConventionEvaluationController;
 use App\Http\Controllers\EventPosterController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\OfficerProfileCvController;
+use App\Http\Controllers\OrganizationalStructureController;
 use Illuminate\Support\Facades\Route;
+
+Route::get('/about-us/officers/{profile}/cv', OfficerProfileCvController::class)->name('officers.cv');
+Route::get('/about-us/chapter-presidents', ChapterPresidentController::class)->name('chapter-presidents');
+Route::get('/about-us/office-and-board', OrganizationalStructureController::class)->name('office-and-board');
 
 Route::get('/', HomeController::class)->name('home');
 Route::view('/annual-convention', 'pages.annual-convention', ['convention' => config('convention')])->name('convention.show');
