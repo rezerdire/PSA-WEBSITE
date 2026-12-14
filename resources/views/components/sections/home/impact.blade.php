@@ -6,7 +6,7 @@
             <a class="mt-8 inline-flex min-h-12 items-center gap-4 font-semibold text-white underline underline-offset-4" href="https://www.psa-inc.org/CME/PJA">Explore the journal <span aria-hidden="true">↗</span></a>
         </div>
         <figure class="home-image mx-auto w-[min(100%,320px)] rotate-[3deg] overflow-hidden rounded-md bg-white p-2 shadow-[0_24px_65px_rgba(0,0,0,.35)]" data-home-image>
-            <img class="w-full" src="{{ asset('images/pja-2025.webp') }}" width="1081" height="1400" loading="lazy" alt="Philippine Journal of Anesthesiology, January–June 2025 cover">
+            <img class="w-full" src="{{ asset('images/backgrounds/pja-2025.webp') }}" width="1081" height="1400" loading="lazy" alt="Philippine Journal of Anesthesiology, January–June 2025 cover">
         </figure>
     </div>
 </section>

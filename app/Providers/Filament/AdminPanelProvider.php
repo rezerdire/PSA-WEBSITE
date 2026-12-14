@@ -2,8 +2,11 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Resources\ChapterPresidents\ChapterPresidentResource;
 use App\Filament\Resources\ConventionAttendees\ConventionAttendeeResource;
 use App\Filament\Resources\Events\EventResource;
+use App\Filament\Resources\LeadershipTerms\LeadershipTermResource;
+use App\Filament\Resources\OfficerProfiles\OfficerProfileResource;
 use App\Filament\Widgets\AdministrationOverview;
 use App\Http\Middleware\PreventPrivateHistoryCaching;
 use Filament\Http\Middleware\Authenticate;
@@ -34,7 +37,7 @@ class AdminPanelProvider extends PanelProvider
             ->colors(['primary' => Color::Blue])
             ->pages([Dashboard::class])
             ->widgets([AdministrationOverview::class])
-            ->resources([EventResource::class, ConventionAttendeeResource::class])
+            ->resources([EventResource::class, ConventionAttendeeResource::class, LeadershipTermResource::class, OfficerProfileResource::class, ChapterPresidentResource::class])
             ->middleware([
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,
