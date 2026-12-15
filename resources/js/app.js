@@ -149,3 +149,8 @@ if (document.querySelector('[data-leadership-motion]')) {
         // The chart remains available if animation cannot load.
     });
 }
+if (document.querySelector('[data-gallery-reveal]')) {
+    import('./gallery-motion.js').then(({ initGalleryMotion }) => initGalleryMotion()).catch(() => {
+        // Gallery content remains available if the optional motion cannot load.
+    });
+}

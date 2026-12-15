@@ -12,8 +12,8 @@
         </div>
         <div class="[&_a]:mb-3 [&_a]:block [&_a]:underline [&_a]:underline-offset-4">
             <h2 class="mb-4 text-base font-semibold text-white">Explore</h2>
-            <a href="https://www.psa-inc.org/Membership">Membership</a>
-            <a href="https://www.psa-inc.org/CME/PJA">Philippine Journal of Anesthesiology</a>
+            <a href="{{ route('membership-form.download') }}" download="PSA Membership Form.pdf">Membership</a>
+            <a href="https://www.ovid.com/jnls/pja">Philippine Journal of Anesthesiology</a>
             <a href="https://www.facebook.com/philippinesocietyofanesthesiologists">Facebook</a>
         </div>
     </div>

@@ -28,7 +28,8 @@ Public dynamic images live under `storage/app/public/`:
 - `news/`
 - `chapters/presidents/`
 - `sponsors/`
-
+- `gallery/originals/{album-slug}/`
+- `gallery/variants/{album-slug}/`
 Generate public URLs with `Storage::disk('public')->url($path)`. Do not store absolute URLs in database columns.
 
 Private documents, including CVs and import workbooks, live under `storage/app/private/` and must be served through authorized controller actions or Filament's private disk configuration.

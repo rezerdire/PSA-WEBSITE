@@ -1,4 +1,4 @@
-<section id="about" class="overflow-hidden bg-[var(--page)] py-20 sm:py-28" aria-labelledby="intro-title">
+<section id="about" class="home-section overflow-hidden bg-[var(--page)]" aria-labelledby="intro-title">
     <div class="mx-auto grid w-[min(1200px,calc(100%-2rem))] items-center gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-20">
         <div data-home-editorial>
             <h2 id="intro-title" class="max-w-xl text-[clamp(2.5rem,5vw,4.8rem)] leading-[1.05] font-semibold tracking-[-.04em] text-balance"><span class="block overflow-hidden"><span class="block" data-home-line>Care for our patients.</span></span> <span class="block overflow-hidden"><span class="block" data-home-line>Connection for our profession.</span></span></h2>

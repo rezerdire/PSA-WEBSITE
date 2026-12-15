@@ -44,3 +44,6 @@
 - Desktop header dropdowns open on mouse hover as well as activation; touch and keyboard navigation remain available.
 - Mobile quick navigation uses a fixed, safe-area-aware icon bar; the header menu retains the complete navigation.
 - Follow `../architecture/architecture.md` for stack boundaries.
+
+## Use a global animation system
+Implement animation through the shared global motion system rather than isolated page-specific effects. Reuse existing animation tokens, GSAP/ScrollTrigger utilities, and reduced-motion safeguards so transitions, reveals, and interactive feedback remain consistent across the site.

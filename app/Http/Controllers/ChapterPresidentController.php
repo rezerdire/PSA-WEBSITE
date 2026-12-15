@@ -13,52 +13,45 @@ class ChapterPresidentController extends Controller
 {
     public function __invoke(): View
     {
-        $regions = $this->filesystemRegions();
-
         if (Schema::hasTable('chapter_presidents') && ChapterPresident::query()->exists()) {
-            $regions = $this->overlayDatabaseRegions($regions);
+            $regions = $this->databaseRegions();
+        } else {
+            $regions = $this->filesystemRegions();
         }
 
         return view('pages.chapter-presidents', compact('regions'));
     }
 
     /**
-     * @param  array<int, array{name: string, leader: ?array, chapters: array<int, array>}>  $regions
      * @return array<int, array{name: string, leader: ?array, chapters: array<int, array>}>
      */
-    private function overlayDatabaseRegions(array $regions): array
+    private function databaseRegions(): array
     {
         $presidents = ChapterPresident::query()
+            ->where('is_published', true)
             ->orderBy('sort_order')
             ->orderBy('id')
             ->get()
             ->groupBy('region');
 
-        return collect($regions)->map(function (array $region) use ($presidents): array {
-            $records = $presidents->get($region['name'], collect());
-            $leaderRecord = $records->firstWhere('is_regional_lead', true);
-            $chapters = collect($region['chapters'])->keyBy('chapter_name');
+        return collect(['Luzon', 'Visayas', 'Mindanao'])
+            ->map(function (string $region) use ($presidents): array {
+                $records = $presidents->get($region, collect());
+                $leader = $records->firstWhere('is_regional_lead', true);
 
-            foreach ($records as $record) {
-                if ($record->is_regional_lead) {
-                    continue;
-                }
-
-                if ($record->is_published) {
-                    $chapters->put($record->chapter_name, $this->databaseProfile($record));
-                } else {
-                    $chapters->forget($record->chapter_name);
-                }
-            }
-
-            return [
-                'name' => $region['name'],
-                'leader' => $leaderRecord
-                    ? ($leaderRecord->is_published ? $this->databaseProfile($leaderRecord) : null)
-                    : $region['leader'],
-                'chapters' => $chapters->values()->all(),
-            ];
-        })->filter(fn (array $region): bool => $region['leader'] || $region['chapters'] !== [])->values()->all();
+                return [
+                    'name' => $region,
+                    'leader' => $leader ? $this->databaseProfile($leader) : null,
+                    'chapters' => $records
+                        ->reject(fn (ChapterPresident $record): bool => $record->is_regional_lead)
+                        ->map(fn (ChapterPresident $record): array => $this->databaseProfile($record))
+                        ->values()
+                        ->all(),
+                ];
+            })
+            ->filter(fn (array $region): bool => $region['leader'] || $region['chapters'] !== [])
+            ->values()
+            ->all();
     }
 
     /**

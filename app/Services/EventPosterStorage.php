@@ -2,15 +2,15 @@
 
 namespace App\Services;
 
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
-use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use RuntimeException;
 
 class EventPosterStorage
 {
-    public function store(TemporaryUploadedFile $upload): array
+    public function store(UploadedFile $upload): array
     {
         $contents = $upload->get();
         $info = @getimagesizefromstring($contents);

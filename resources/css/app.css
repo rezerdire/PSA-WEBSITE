@@ -30,3 +30,5 @@ a:focus-visible,button:focus-visible,summary:focus-visible { outline:3px solid #
 @keyframes preloader-logo-cycle { 0% { opacity:0; transform:scale(.94); } 14%,88% { opacity:1; transform:scale(1); } 100% { opacity:0; transform:scale(.98); } }
 @media (prefers-reduced-motion:reduce) { .psa-loader { transition:none; } .psa-ring,.psa-mark img,.word span,.psa-year,.psa-line::after { animation:none; } }
 @media (prefers-reduced-motion:reduce) { .cinematic-hero .cinematic-stage:not(:first-child) { display:none; } }
+.home-section { padding-block: 4rem; }
+@media (min-width:640px) { .home-section { padding-block: 5rem; } }

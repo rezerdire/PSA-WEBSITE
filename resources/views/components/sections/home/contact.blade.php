@@ -1,4 +1,4 @@
-<section id="contact" class="bg-[var(--page)] py-20 sm:py-28" aria-labelledby="contact-title">
+<section id="contact" class="home-section bg-[var(--page)]" aria-labelledby="contact-title">
     <div class="mx-auto w-[min(1200px,calc(100%-2rem))]">
         <div class="mb-10 max-w-2xl" data-home-reveal>
             <h2 id="contact-title" class="text-[clamp(2.5rem,5vw,4.75rem)] leading-[1.05] font-semibold tracking-[-.04em]">Contact us.</h2>

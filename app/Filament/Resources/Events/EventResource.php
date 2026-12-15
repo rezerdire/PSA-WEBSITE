@@ -13,7 +13,6 @@ use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Toggle;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
@@ -40,10 +39,13 @@ class EventResource extends Resource
             Select::make('status')->options(['draft' => 'Draft', 'published' => 'Published', 'archived' => 'Archived'])->default('draft')->required(),
             TextInput::make('cta_label')->label('Link label')->maxLength(80)->required(fn (Get $get): bool => filled($get('cta_url'))),
             TextInput::make('cta_url')->label('Link URL')->maxLength(2048)->rules(['url:http,https'])->required(fn (Get $get): bool => filled($get('cta_label'))),
-            FileUpload::make('poster_upload')->label('Poster')->storeFiles(false)->image()->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])->maxSize(10240)->live(),
+            FileUpload::make('poster_upload')->label('Event poster')->storeFiles(false)->image()->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])->maxSize(10240)->live(),
             TextInput::make('poster_alt')->label('Poster alternative text')->maxLength(255)->required(fn (Get $get, ?Event $record): bool => filled($get('poster_upload')) || filled($record?->poster_path)),
-            Toggle::make('is_featured')->label('Featured')->default(false),
-            TextInput::make('sort_order')->label('Display order')->integer()->minValue(-100000)->maxValue(100000)->default(0)->required(),
+            FileUpload::make('video_upload')->label('Highlight video (optional)')->storeFiles(false)->acceptedFileTypes(['video/mp4', 'video/webm', 'video/quicktime'])->maxSize(102400)->live(),
+            FileUpload::make('video_poster_upload')->label('Video thumbnail (optional)')->helperText('A thumbnail keeps the original orientation visible. If omitted, enter the source dimensions below.')->storeFiles(false)->image()->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])->maxSize(10240)->live(),
+            TextInput::make('video_alt')->label('Video alternative text')->maxLength(255)->required(fn (Get $get, ?Event $record): bool => filled($get('video_upload')) || filled($record?->video_path)),
+            TextInput::make('video_width')->label('Video width')->numeric()->minValue(1)->maxValue(10000)->helperText('Source width in pixels.'),
+            TextInput::make('video_height')->label('Video height')->numeric()->minValue(1)->maxValue(10000)->helperText('Source height in pixels.'),
         ])->columns(2);
     }
 
@@ -54,6 +56,7 @@ class EventResource extends Resource
             TextColumn::make('category')->searchable(),
             TextColumn::make('event_date')->label('Event date')->date()->sortable(),
             TextColumn::make('status')->badge(),
+            TextColumn::make('video_path')->label('Highlight')->formatStateUsing(fn (?string $state): string => $state ? 'Ready' : 'None')->badge(),
             TextColumn::make('is_featured')->label('Featured')->formatStateUsing(fn ($state): string => $state ? 'Yes' : 'No'),
             TextColumn::make('sort_order')->label('Order')->sortable(),
         ])->headerActions([

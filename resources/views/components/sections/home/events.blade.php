@@ -1,10 +1,10 @@
 @if ($events->isNotEmpty())
     @php($lead = $events->first())
-    <section class="bg-[var(--section-cool)] py-20 text-[var(--ink)] sm:py-28" aria-labelledby="featured-events-title" x-data="posterViewer">
+    <section class="home-section bg-[var(--section-cool)] text-[var(--ink)]" aria-labelledby="featured-events-title" x-data="posterViewer">
         <div class="mx-auto w-[min(1200px,calc(100%-2rem))]">
             <div data-home-reveal class="mb-10 flex flex-wrap items-end justify-between gap-5 border-b border-[var(--card-line)] pb-7">
-                <div><h2 id="featured-events-title" class="text-[clamp(2.5rem,5vw,4.75rem)] leading-[1.05] font-semibold tracking-[-.04em]">Events &amp; programs.</h2><p class="mt-4 max-w-2xl text-lg text-[var(--muted)]">Discover opportunities to learn, connect and participate.</p></div>
-                <a href="https://www.psa-inc.org/Recent-Events-List" class="inline-flex min-h-11 items-center font-semibold text-[var(--accent)] underline underline-offset-4">View recent events <span aria-hidden="true" class="ml-2">↗</span></a>
+                <div><h2 id="featured-events-title" class="text-[clamp(2.5rem,5vw,4.75rem)] leading-[1.05] font-semibold tracking-[-.04em]">Recent events.</h2><p class="mt-4 max-w-2xl text-lg text-[var(--muted)]">See the latest PSA programs, announcements, and opportunities to participate.</p></div>
+                <a href="{{ route('recent-events') }}" class="inline-flex min-h-11 items-center font-semibold text-[var(--accent)] underline underline-offset-4">View recent events <span aria-hidden="true" class="ml-2">↗</span></a>
             </div>
             <article data-home-reveal @class(['grid items-center gap-8 lg:gap-14', 'lg:grid-cols-[minmax(0,1.05fr)_minmax(0,.95fr)]' => ! $lead->poster_path || $lead->poster_width <= $lead->poster_height])>
                 @if ($lead->poster_path)

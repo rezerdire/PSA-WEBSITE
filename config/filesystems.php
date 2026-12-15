@@ -15,7 +15,9 @@ return [
 
     'default' => env('FILESYSTEM_DISK', 'local'),
 
-    'event_posters_disk' => env('EVENT_POSTERS_DISK', 'local'),
+    'announcement_images_disk' => env('ANNOUNCEMENT_IMAGES_DISK', 'public'),
+    'event_posters_disk' => env('EVENT_POSTERS_DISK', 'public'),
+    'event_videos_disk' => env('EVENT_VIDEOS_DISK', 'public'),
 
     /*
     |--------------------------------------------------------------------------
