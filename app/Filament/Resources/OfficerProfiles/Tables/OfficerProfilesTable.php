@@ -6,6 +6,7 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Table;
@@ -16,6 +17,12 @@ class OfficerProfilesTable
     {
         return $table
             ->columns([
+                ImageColumn::make('photo_path')
+                    ->label('Photo')
+                    ->disk('public')
+                    ->circular()
+                    ->imageSize(48)
+                    ->checkFileExistence(false),
                 TextColumn::make('full_name')->searchable()->sortable(),
                 TextColumn::make('credentials')->toggleable(),
                 TextColumn::make('specialization')->searchable()->toggleable(),
