@@ -21,9 +21,9 @@ class OfficerProfileResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedIdentification;
 
-    protected static ?string $navigationLabel = 'Officer profiles';
+    protected static ?string $navigationLabel = 'Officer Profiles';
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Organizational Structure';
+    protected static string|\UnitEnum|null $navigationGroup = 'Leadership';
 
     protected static ?string $recordTitleAttribute = 'full_name';
 

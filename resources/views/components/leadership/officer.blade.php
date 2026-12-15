@@ -2,8 +2,8 @@
 
 @php($isRegional = $variant === 'regional')
 
-<li class="group/card w-full max-w-[28rem]">
-    <a href="#officer-profile-{{ $officer['id'] }}" data-leadership-card class="{{ $isRegional ? 'bg-[var(--card-cool)] border-[var(--card-line)]' : 'bg-[var(--surface)] border-[var(--line)]' }} group block min-h-[16rem] w-full rounded-lg border p-7 text-left shadow-[0_12px_30px_rgba(31,67,105,.06)] transition duration-200 group-hover/card:-translate-y-1 group-hover/card:border-[var(--accent)] group-hover/card:shadow-[var(--shadow)] focus-visible:-translate-y-1 focus-visible:outline-offset-4 motion-reduce:transition-none motion-reduce:group-hover/card:translate-y-0 motion-reduce:focus-visible:translate-y-0" aria-haspopup="dialog" x-on:click.prevent="open($event.currentTarget, @js(collect($officer)->except('children')->all()))">
+<li class="w-full max-w-[28rem]">
+    <a href="#officer-profile-{{ $officer['id'] }}" data-leadership-card class="{{ $isRegional ? 'bg-[var(--card-cool)] border-[var(--card-line)]' : 'bg-[var(--surface)] border-[var(--line)]' }} group block min-h-[16rem] w-full rounded-lg border p-7 text-left shadow-[0_12px_30px_rgba(31,67,105,.06)] transition duration-200 hover:-translate-y-1 hover:border-[var(--accent)] hover:shadow-[var(--shadow)] focus-visible:-translate-y-1 focus-visible:outline-offset-4 motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:focus-visible:translate-y-0" aria-haspopup="dialog" x-on:click.prevent="open($event.currentTarget, @js(collect($officer)->except('children')->all()))">
         <span class="flex items-start gap-4">
             @if ($officer['photo_url'])
                 <img class="h-24 w-24 shrink-0 rounded-full bg-[var(--soft)] object-cover object-[center_20%] ring-2 ring-[var(--soft)] ring-offset-2 ring-offset-[var(--surface)]" src="{{ $officer['photo_url'] }}" alt="" width="96" height="96" loading="lazy">

@@ -11,6 +11,7 @@ use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Tabs;
 use Filament\Schemas\Schema;
+use Illuminate\Support\Facades\Storage;
 
 class OfficerProfileForm
 {
@@ -88,6 +89,30 @@ class OfficerProfileForm
                                 FileUpload::make('photo_path')
                                     ->label('Official portrait')
                                     ->disk('public')
+                                    ->getUploadedFileUsing(static function (FileUpload $component, string $file, string|array|null $storedFileNames): ?array {
+                                        $storage = Storage::disk('public');
+
+                                        if (! $storage->exists($file)) {
+                                            return null;
+                                        }
+
+                                        $storedUrl = $storage->url($file);
+                                        $relativeUrl = parse_url($storedUrl, PHP_URL_PATH) ?: $storedUrl;
+                                        $query = parse_url($storedUrl, PHP_URL_QUERY);
+
+                                        if ($query) {
+                                            $relativeUrl .= '?'.$query;
+                                        }
+
+                                        return [
+                                            'name' => is_array($storedFileNames)
+                                                ? ($storedFileNames[$file] ?? basename($file))
+                                                : ($storedFileNames ?? basename($file)),
+                                            'size' => $storage->size($file),
+                                            'type' => $storage->mimeType($file),
+                                            'url' => str_replace(' ', '%20', $relativeUrl),
+                                        ];
+                                    })
                                     ->directory('organization/officers')
                                     ->visibility('public')
                                     ->image()
