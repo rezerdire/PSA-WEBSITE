@@ -8,9 +8,9 @@ use RuntimeException;
 
 class ConventionEvaluationResponses
 {
-    public function hasResponse(string $psaId): bool
+    public function hasResponse(string $psaId, string $configKey = 'convention'): bool
     {
-        $url = config('convention.evaluation_responses_csv_url');
+        $url = config($configKey.'.evaluation_responses_csv_url');
         if (! $url) {
             throw new RuntimeException('Evaluation responses are not configured.');
         }
@@ -32,7 +32,10 @@ class ConventionEvaluationResponses
             $column = null;
             foreach ($headers as $index => $header) {
                 $normalized = preg_replace('/[^a-z0-9]/', '', mb_strtolower((string) $header));
-                if (in_array($normalized, ['psaid', 'psaidno', 'psaidnumber', 'psamemberid', 'psamemberidnumber'], true)) {
+                if (
+                    str_starts_with($normalized, 'psaid')
+                    || in_array($normalized, ['psamemberid', 'psamemberidnumber'], true)
+                ) {
                     $column = $index;
                     break;
                 }

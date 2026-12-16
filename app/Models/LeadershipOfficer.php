@@ -36,6 +36,20 @@ class LeadershipOfficer extends Model
         static::saving(function (self $officer): void {
             app(LeadershipStructure::class)->validateOfficer($officer);
         });
+
+        static::saved(function (self $officer): void {
+            app(LeadershipStructure::class)->syncRegionalDirector($officer);
+        });
+
+        static::deleted(function (self $officer): void {
+            if ($officer->region) {
+                ChapterPresident::query()
+                    ->where('leadership_term_id', $officer->leadership_term_id)
+                    ->where('region', $officer->region)
+                    ->where('is_regional_lead', true)
+                    ->delete();
+            }
+        });
     }
 
     public function profile(): BelongsTo

@@ -38,6 +38,14 @@
 - Essential content accessible without JavaScript.
 - Verify contrast, keyboard access, and responsive behavior.
 
+## Portrait and Head-Cropping Rules
+- Portraits use a fixed, documented frame with `object-fit: cover` and `object-position: top` by default; never use an unreviewed center crop for faces.
+- Preserve visible headroom above the hairline and keep the eyes in the upper third of the frame.
+- Use the same focal treatment in cards, dialogs, mobile layouts, and chapter-president surfaces.
+- When the source image cannot preserve the head and shoulders in the frame, use `object-fit: contain` with a neutral surface rather than cropping the subject.
+- Every new portrait must be checked at desktop card, mobile card, and profile-dialog sizes before release; fix the source asset or add an explicit per-image focal position when needed.
+- Keep explicit `width` and `height` attributes on content images to prevent layout shifts.
+
 ## Interaction
 - Reuse shared layouts and UI components.
 - Persist theme preference; otherwise follow system preference.

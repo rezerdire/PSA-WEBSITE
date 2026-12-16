@@ -20,6 +20,8 @@ Load only documents relevant to the current task.
 - [Featured events](feature/featured-events.md) — event publishing, posters and production prerequisites.
 - [Annual convention](feature/annual-convention.md) — portal content and integration boundaries.
 - [Admin merge resolution](feature/admin-merge.md) — integration decisions and deployment prerequisites.
+- [Officers and Board](feature/officers-and-board.md) — leadership structure, profiles, and public presentation.
+- [Chapter Presidents](feature/chapter-presidents.md) — regional chapter directory, content model, and presentation.
 
 ## Planning
 - [Roadmap](planning/roadmap.md) — phases and priorities.

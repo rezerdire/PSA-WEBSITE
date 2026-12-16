@@ -11,7 +11,7 @@ class ConventionAttendeeImporter
     /**
      * @return array{count: int, skipped: int, incomplete: int, missing_id: int}
      */
-    public function import(string $path, string $type = 'auto', bool $skipIncomplete = false): array
+    public function import(string $path, string $type = 'auto', bool $skipIncomplete = false, string $conventionKey = 'annual-2026'): array
     {
         $type = strtolower($type);
         if (! in_array($type, ['auto', 'member', 'nonmember'], true)) {
@@ -66,7 +66,7 @@ class ConventionAttendeeImporter
                 }
             }
 
-            $summary = DB::transaction(function () use ($file, $columns, $prefix, $id, $type, $isMasterList, $skipIncomplete): array {
+            $summary = DB::transaction(function () use ($file, $columns, $prefix, $id, $type, $isMasterList, $skipIncomplete, $conventionKey): array {
                 $count = 0;
                 $skipped = 0;
                 $incomplete = 0;
@@ -104,6 +104,7 @@ class ConventionAttendeeImporter
                     }
 
                     DB::table('convention_attendees')->upsert([[
+                        'convention_key' => $conventionKey,
                         'psa_id' => $psaId,
                         'record_type' => $recordType,
                         'first_name' => $first ?: null,
@@ -112,7 +113,7 @@ class ConventionAttendeeImporter
                         'payment_ref_no' => $value('payment_ref_no') ?: null,
                         'created_at' => now(),
                         'updated_at' => now(),
-                    ]], ['psa_id'], ['record_type', 'first_name', 'middle_name', 'last_name', 'payment_ref_no', 'updated_at']);
+                    ]], ['convention_key', 'psa_id'], ['record_type', 'first_name', 'middle_name', 'last_name', 'payment_ref_no', 'updated_at']);
 
                     $count++;
                 }

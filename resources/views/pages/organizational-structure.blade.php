@@ -8,10 +8,17 @@
                         <span class="block">Officers and Board</span>
                     </h2>
                     <div class="sm:text-right">
-                        <span class="inline-flex rounded-full border border-[var(--accent)] px-4 py-2 text-sm font-semibold tracking-[.04em] text-[var(--accent)]">{{ $term?->name ?? 'Current term' }}</span>
-                        <p class="mt-3 max-w-[16rem] text-sm leading-relaxed text-[var(--muted)] sm:ml-auto">The society’s current national and regional leadership.</p>
+                        <span class="inline-flex rounded-full border border-[var(--accent)] px-4 py-2 text-sm font-semibold tracking-[.04em]">{{ $term?->name ?? 'Current term' }}</span>
+                        <p class="mt-3 max-w-[20rem] text-sm leading-relaxed text-[var(--muted)] sm:ml-auto">{{ $term?->status === 'archived' ? 'Historical leadership record.' : 'The society’s current national and regional leadership.' }}</p>
                     </div>
                 </div>
+                @if ($terms->isNotEmpty())
+                    <nav aria-label="Leadership terms" class="mt-6 flex flex-wrap items-center gap-2">
+                        @foreach ($terms as $availableTerm)
+                            <a href="{{ route('office-and-board', ['term' => $availableTerm->id]) }}" class="inline-flex min-h-11 items-center rounded-full border px-4 py-2 text-sm font-semibold transition focus-visible:outline-offset-4 {{ $availableTerm->id === $term?->id ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--surface)]' : 'border-[var(--line)] text-[var(--muted)] hover:border-[var(--accent)] hover:text-[var(--accent)]' }}" @if ($availableTerm->id === $term?->id) aria-current="page" @endif>{{ $availableTerm->name }}{{ $availableTerm->status === 'archived' ? ' · archive' : '' }}</a>
+                        @endforeach
+                    </nav>
+                @endif
                 @if ($categories->isNotEmpty())
                     <nav aria-label="Leadership sections" class="mt-6 flex flex-wrap gap-2">
                         @foreach ($categories as $category)
@@ -41,7 +48,7 @@
                                     @endif
                                 </div>
                                 <div class="{{ $isEditorialCategory ? 'mt-7' : 'mt-6 rounded-md pb-5' }}">
-                                    <ul data-leadership-stagger class="{{ $isRegional ? 'grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3' : ($isBoard ? 'grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3' : 'flex gap-8') }} min-w-full items-start justify-center">
+                                    <ul data-leadership-stagger class="{{ $isRegional || $isBoard ? 'grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3' : 'grid grid-cols-1 gap-4 sm:grid-cols-2' }} min-w-full items-stretch justify-center">
                                         @foreach ($category['officers'] as $officer)
                                             <x-leadership.officer :officer="$officer" :variant="$isRegional ? 'regional' : 'default'" />
                                         @endforeach
@@ -59,12 +66,12 @@
                     <div class="max-md:max-h-none max-md:overflow-visible bg-[var(--profile-surface)] p-7 text-[var(--profile-on)] sm:p-10">
                         <div class="flex items-start justify-between gap-5">
                             <p class="text-xs font-semibold uppercase tracking-[.16em] text-[var(--profile-muted)]">PSA leadership profile</p>
-                            <button type="button" class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--profile-border)] text-2xl leading-none text-[var(--profile-on)] transition hover:bg-[var(--profile-hover)] focus-visible:outline-offset-4" aria-label="Close profile" x-on:click="close()">×</button>
+                            <button type="button" x-ref="closeButton" class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--profile-border)] text-2xl leading-none text-[var(--profile-on)] transition hover:bg-[var(--profile-hover)] focus-visible:outline-offset-4" aria-label="Close profile" x-on:click="close()">×</button>
                         </div>
-                        <div class="mt-16 md:mt-24">
-                            <div class="flex h-32 w-32 items-center justify-center overflow-hidden rounded-full bg-[var(--profile-soft)] text-4xl font-semibold ring-2 ring-[var(--profile-border)] ring-offset-4 ring-offset-[var(--profile-surface)] sm:h-40 sm:w-40 sm:text-5xl">
+                        <div class="mt-8 md:mt-24">
+                            <div class="flex h-24 w-24 items-center justify-center overflow-hidden rounded-full bg-[var(--profile-soft)] text-3xl font-semibold ring-2 ring-[var(--profile-border)] ring-offset-4 ring-offset-[var(--profile-surface)] sm:h-40 sm:w-40 sm:text-5xl">
                                 <template x-if="selected?.photo_url">
-                                    <img class="h-full w-full object-cover object-[center_20%]" :src="selected.photo_url" :alt="selected.full_name">
+                                    <img class="h-full w-full object-cover object-top" :src="selected.photo_url" :alt="selected.full_name">
                                 </template>
                                 <span x-show="!selected?.photo_url" aria-hidden="true" x-text="selected?.full_name?.charAt(0)"></span>
                             </div>
@@ -100,7 +107,7 @@
                                     <ul class="mt-3 grid gap-3">
                                         <template x-for="item in sectionItems(section.key)" :key="JSON.stringify(item)">
                                             <li class="border-l-2 border-[var(--accent)] pl-4">
-                                                <p class="leading-relaxed" x-text="formatItem(item)"></p>
+                                                <p class="leading-relaxed" x-text="formatItem(item, section.key)"></p>
                                                 <p class="mt-1 text-sm leading-relaxed text-[var(--muted)]" x-show="item.description" x-text="item.description"></p>
                                             </li>
                                         </template>
@@ -109,8 +116,7 @@
                             </template>
                             <p class="mt-7 max-w-prose text-base leading-[1.8] text-[var(--muted)]" x-show="!selected?.biography && !selected?.specialization && !selected?.affiliation && !profileSections.some((section) => sectionItems(section.key).length)">Additional profile details will be added as they are approved. <a class="font-semibold text-[var(--accent)] underline decoration-[var(--accent)] underline-offset-4" href="mailto:psainc_sec@yahoo.com">Contact the PSA secretariat</a> for verified information.</p>
                         </div>
-                        <div class="mt-8 flex flex-wrap justify-end gap-3 border-t border-[var(--line)] pt-5">
-                            <a class="inline-flex min-h-11 items-center rounded-sm border border-[var(--line)] px-5 py-3 text-sm font-semibold text-[var(--accent)] transition hover:bg-[var(--soft)] focus-visible:outline-offset-4" x-show="selected?.cv_url" :href="selected?.cv_url" target="_blank" rel="noreferrer">Download CV (PDF)</a>
+                        <div class="sticky bottom-0 mt-8 flex flex-wrap justify-end gap-3 border-t border-[var(--line)] bg-[var(--surface)] pt-5">
                             <button type="button" class="inline-flex min-h-11 items-center rounded-sm bg-[var(--ink)] px-5 py-3 text-sm font-semibold text-[var(--surface)] transition hover:opacity-85 focus-visible:outline-offset-4" x-on:click="close()">Close profile</button>
                         </div>
                     </div>

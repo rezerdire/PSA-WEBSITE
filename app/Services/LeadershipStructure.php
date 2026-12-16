@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\ChapterPresident;
 use App\Models\LeadershipCategory;
 use App\Models\LeadershipOfficer;
 use App\Models\LeadershipTerm;
@@ -12,6 +13,36 @@ use RuntimeException;
 class LeadershipStructure
 {
     public function __construct(private readonly DatabaseManager $database) {}
+
+    public function syncRegionalDirector(LeadershipOfficer $officer): void
+    {
+        $categoryName = $officer->category()->value('name');
+
+        if (! $categoryName || ! str_contains(strtolower($categoryName), 'regional director') || blank($officer->region)) {
+            return;
+        }
+
+        $profile = $officer->profile()->first();
+
+        if (! $profile) {
+            return;
+        }
+
+        ChapterPresident::query()->updateOrCreate(
+            [
+                'leadership_term_id' => $officer->leadership_term_id,
+                'region' => $officer->region,
+                'chapter_name' => $officer->region.' Regional Director',
+            ],
+            [
+                'president_name' => $profile->full_name,
+                'photo_path' => $profile->photo_path,
+                'is_regional_lead' => true,
+                'is_published' => $officer->is_visible,
+                'sort_order' => $officer->sort_order,
+            ],
+        );
+    }
 
     public function validateOfficer(LeadershipOfficer $officer): void
     {
@@ -102,6 +133,21 @@ class LeadershipStructure
         });
     }
 
+    public function importChapterPresidents(LeadershipTerm $source, LeadershipTerm $destination): int
+    {
+        return $this->database->transaction(function () use ($source, $destination): int {
+            $records = $source->chapterPresidents()->get();
+
+            foreach ($records as $record) {
+                $copy = $record->replicate();
+                $copy->leadership_term_id = $destination->getKey();
+                $copy->save();
+            }
+
+            return $records->count();
+        });
+    }
+
     /**
      * @return Collection<int, LeadershipOfficer>
      */
@@ -112,10 +158,23 @@ class LeadershipStructure
         return $children->concat($children->flatMap(fn (LeadershipOfficer $child): Collection => $this->descendants($child)));
     }
 
-    public function publishedTerm(): ?LeadershipTerm
+    /**
+     * @return Collection<int, LeadershipTerm>
+     */
+    public function availableTerms(): Collection
     {
         return LeadershipTerm::query()
-            ->published()
+            ->whereIn('status', ['published', 'archived'])
+            ->orderByDesc('starts_at')
+            ->orderByDesc('id')
+            ->get();
+    }
+
+    public function publicTerm(?int $termId = null): ?LeadershipTerm
+    {
+        return LeadershipTerm::query()
+            ->whereIn('status', ['published', 'archived'])
+            ->when($termId, fn ($query) => $query->whereKey($termId), fn ($query) => $query->where('status', 'published'))
             ->with([
                 'categories.officers' => fn ($query) => $query
                     ->where('is_visible', true)
@@ -125,5 +184,10 @@ class LeadershipStructure
                 'categories.officers.category',
             ])
             ->first();
+    }
+
+    public function publishedTerm(): ?LeadershipTerm
+    {
+        return $this->publicTerm();
     }
 }

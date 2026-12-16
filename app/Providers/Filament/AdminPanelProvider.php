@@ -9,6 +9,7 @@ use App\Filament\Resources\Events\EventResource;
 use App\Filament\Resources\GalleryAlbums\GalleryAlbumResource;
 use App\Filament\Resources\LeadershipTerms\LeadershipTermResource;
 use App\Filament\Resources\OfficerProfiles\OfficerProfileResource;
+use App\Filament\Widgets\AdministrationOverview;
 use App\Http\Middleware\PreventPrivateHistoryCaching;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;

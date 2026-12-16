@@ -6,6 +6,7 @@ use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
+use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Schemas\Schema;
 use Illuminate\Support\Facades\Storage;
 
@@ -15,6 +16,15 @@ class ChapterPresidentForm
     {
         return $schema
             ->components([
+                Select::make('leadership_term_id')
+                    ->label('Term')
+                    ->relationship('leadershipTerm', 'name')
+                    ->searchable()
+                    ->preload()
+                    ->default(fn ($livewire): ?int => $livewire instanceof RelationManager
+                        ? $livewire->getOwnerRecord()->getKey()
+                        : null)
+                    ->required(),
                 Select::make('region')
                     ->options(['Luzon' => 'Luzon', 'Visayas' => 'Visayas', 'Mindanao' => 'Mindanao'])
                     ->required(),

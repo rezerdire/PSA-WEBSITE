@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\ChapterPresident;
+use App\Services\LeadershipStructure;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
@@ -11,23 +13,30 @@ use Illuminate\View\View;
 
 class ChapterPresidentController extends Controller
 {
-    public function __invoke(): View
+    public function __invoke(Request $request, LeadershipStructure $structure): View
     {
+        $term = $structure->publicTerm($request->integer('term') ?: null) ?? $structure->publishedTerm();
+
         if (Schema::hasTable('chapter_presidents') && ChapterPresident::query()->exists()) {
-            $regions = $this->databaseRegions();
+            $regions = $this->databaseRegions($term?->id);
         } else {
             $regions = $this->filesystemRegions();
         }
 
-        return view('pages.chapter-presidents', compact('regions'));
+        return view('pages.chapter-presidents', [
+            'term' => $term,
+            'terms' => $structure->availableTerms(),
+            'regions' => $regions,
+        ]);
     }
 
     /**
      * @return array<int, array{name: string, leader: ?array, chapters: array<int, array>}>
      */
-    private function databaseRegions(): array
+    private function databaseRegions(?int $termId): array
     {
         $presidents = ChapterPresident::query()
+            ->where('leadership_term_id', $termId)
             ->where('is_published', true)
             ->orderBy('sort_order')
             ->orderBy('id')

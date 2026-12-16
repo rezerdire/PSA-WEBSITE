@@ -3,14 +3,15 @@
 namespace App\Http\Controllers;
 
 use App\Services\LeadershipStructure;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class OrganizationalStructureController extends Controller
 {
-    public function __invoke(LeadershipStructure $structure): View
+    public function __invoke(Request $request, LeadershipStructure $structure): View
     {
-        $term = $structure->publishedTerm();
+        $term = $structure->publicTerm($request->integer('term') ?: null) ?? $structure->publishedTerm();
         $categories = $term?->categories->map(function ($category) use ($term): array {
             $children = $category->officers->groupBy('parent_id');
 
@@ -40,7 +41,6 @@ class OrganizationalStructureController extends Controller
                     'affiliation' => $profile->affiliation,
                     'biography' => $profile->biography,
                     'photo_url' => $profile->photo_path ? Storage::disk('public')->url($profile->photo_path) : null,
-                    'cv_url' => $profile->cv_is_visible && $profile->cv_path ? route('officers.cv', ['profile' => $profile]) : null,
                     'leadership_term' => $term->name,
                     'sections' => $sections,
                     'children' => $children->get($officer->id, collect())->map(fn ($child): array => $build($child))->values()->all(),
@@ -55,6 +55,7 @@ class OrganizationalStructureController extends Controller
 
         return view('pages.organizational-structure', [
             'term' => $term,
+            'terms' => $structure->availableTerms(),
             'categories' => $categories,
         ]);
     }

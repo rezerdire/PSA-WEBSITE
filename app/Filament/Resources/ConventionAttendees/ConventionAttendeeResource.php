@@ -10,6 +10,7 @@ use App\Services\ConventionAttendeeImporter;
 use App\Services\ConventionCertificate;
 use App\Services\ConventionEvaluationResponses;
 use App\Services\LegacyCertificateAttemptImporter;
+use App\Services\MidyearAttendeeImporter;
 use App\Support\PsaId;
 use Carbon\CarbonImmutable;
 use Filament\Actions\Action;
@@ -46,7 +47,22 @@ class ConventionAttendeeResource extends Resource
     public static function form(Schema $schema): Schema
     {
         return $schema->components([
-            TextInput::make('psa_id')->label('PSA ID')->required()->maxLength(100)->unique(ignoreRecord: true)
+            Select::make('convention_key')
+                ->label('Convention')
+                ->options([
+                    'annual-2026' => 'Annual Convention 2026',
+                    'midyear-2026' => 'Midyear Convention 2026',
+                ])
+                ->required()
+                ->default('annual-2026'),
+            TextInput::make('psa_id')
+                ->label('PSA ID')
+                ->required()
+                ->maxLength(100)
+                ->unique(
+                    ignoreRecord: true,
+                    modifyRuleUsing: fn ($rule, $get) => $rule->where('convention_key', $get('convention_key')),
+                )
                 ->helperText('Numeric IDs use at least four digits; 1 becomes 0001.')
                 ->mutateStateForValidationUsing(fn (?string $state): string => PsaId::normalize($state ?? ''))
                 ->dehydrateStateUsing(fn (?string $state): string => PsaId::normalize($state ?? '')),
@@ -73,6 +89,11 @@ class ConventionAttendeeResource extends Resource
                 ])
                 ->withMax('certificateDownloads', 'created_at'))
             ->columns([
+                TextColumn::make('convention_key')
+                    ->label('Convention')
+                    ->formatStateUsing(fn (string $state): string => str($state)->replace('-', ' ')->title()->toString())
+                    ->badge()
+                    ->sortable(),
                 TextColumn::make('psa_id')
                     ->label('PSA ID')
                     ->searchable()
@@ -98,6 +119,12 @@ class ConventionAttendeeResource extends Resource
                     ->color(fn (string $state): string => $state === 'member' ? 'primary' : 'gray'),
             ])
             ->filters([
+                SelectFilter::make('convention_key')
+                    ->label('Convention')
+                    ->options([
+                        'annual-2026' => 'Annual Convention 2026',
+                        'midyear-2026' => 'Midyear Convention 2026',
+                    ]),
                 SelectFilter::make('record_type')
                     ->label('Member type')
                     ->options(['member' => 'Member', 'nonmember' => 'Nonmember']),
@@ -133,7 +160,7 @@ class ConventionAttendeeResource extends Resource
                         }),
                     )),
             ])
-            ->headerActions([CreateAction::make(), self::importAction()])
+            ->headerActions([CreateAction::make(), self::importAction(), self::midyearImportAction()])
             ->recordActions([
                 EditAction::make(),
                 self::viewDownloadAttemptsAction(),
@@ -149,6 +176,14 @@ class ConventionAttendeeResource extends Resource
             ->icon('heroicon-o-arrow-up-tray')
             ->modalHeading('Import legacy CSV')
             ->form([
+                Select::make('convention_key')
+                    ->label('Convention')
+                    ->options([
+                        'annual-2026' => 'Annual Convention 2026',
+                        'midyear-2026' => 'Midyear Convention 2026',
+                    ])
+                    ->default('annual-2026')
+                    ->required(),
                 Select::make('type')
                     ->label('CSV format')
                     ->options([
@@ -190,6 +225,8 @@ class ConventionAttendeeResource extends Resource
                         $summary = app(ConventionAttendeeImporter::class)->import(
                             $storedPath,
                             $data['type'] ?? 'auto',
+                            false,
+                            $data['convention_key'] ?? 'annual-2026',
                         );
                         Notification::make()
                             ->success()
@@ -207,6 +244,54 @@ class ConventionAttendeeResource extends Resource
                         ->send();
                 } finally {
                     Storage::disk('local')->delete($path);
+                }
+            });
+    }
+
+    public static function midyearImportAction(): Action
+    {
+        return Action::make('importMidyear')
+            ->label('Import Midyear CSVs')
+            ->icon('heroicon-o-arrow-up-tray')
+            ->modalHeading('Merge Midyear Convention 2026 CSVs')
+            ->form([
+                FileUpload::make('registration')
+                    ->label('Registration CSV')
+                    ->disk('local')
+                    ->directory('attendee-imports')
+                    ->acceptedFileTypes(['text/csv', 'text/plain', 'application/vnd.ms-excel'])
+                    ->required(),
+                FileUpload::make('vips')
+                    ->label('VIPs CSV')
+                    ->disk('local')
+                    ->directory('attendee-imports')
+                    ->acceptedFileTypes(['text/csv', 'text/plain', 'application/vnd.ms-excel'])
+                    ->required(),
+            ])
+            ->action(function (array $data): void {
+                $registration = $data['registration'] ?? null;
+                $vips = $data['vips'] ?? null;
+
+                if (! is_string($registration) || ! is_string($vips)) {
+                    Notification::make()->danger()->title('Select both Midyear CSV files first.')->send();
+
+                    return;
+                }
+
+                try {
+                    $summary = app(MidyearAttendeeImporter::class)->import(
+                        Storage::disk('local')->path($registration),
+                        Storage::disk('local')->path($vips),
+                    );
+                    Notification::make()
+                        ->success()
+                        ->title('Midyear attendees imported')
+                        ->body("Merged {$summary['total']} records ({$summary['registration']} registration, {$summary['vips']} VIP).")
+                        ->send();
+                } catch (Throwable $exception) {
+                    Notification::make()->danger()->title('Midyear import failed')->body($exception->getMessage())->send();
+                } finally {
+                    Storage::disk('local')->delete([$registration, $vips]);
                 }
             });
     }
@@ -260,8 +345,10 @@ class ConventionAttendeeResource extends Resource
 
                     return null;
                 }
+                $configKey = $record->convention_key === 'midyear-2026' ? 'midyear' : 'convention';
+
                 try {
-                    $completed = app(ConventionEvaluationResponses::class)->hasResponse($record->psa_id);
+                    $completed = app(ConventionEvaluationResponses::class)->hasResponse($record->psa_id, $configKey);
                 } catch (ConnectionException|RuntimeException $exception) {
                     Notification::make()->danger()->title('Evaluation verification is unavailable. Please try again later.')->send();
 
@@ -272,14 +359,14 @@ class ConventionAttendeeResource extends Resource
 
                     return null;
                 }
-                $response = app(ConventionCertificate::class)->create($record, false);
+                $response = app(ConventionCertificate::class)->create($record, false, $configKey);
                 ConventionCertificateDownload::create([
                     'convention_attendee_id' => $record->id,
                     'download_source' => 'admin',
                     'created_at' => now(),
                 ]);
 
-                $filename = preg_replace('/[^a-zA-Z0-9._-]/', '-', $record->psa_id).'-annual-convention-certificate.pdf';
+                $filename = preg_replace('/[^a-zA-Z0-9._-]/', '-', $record->psa_id).'-'.(config($configKey.'.certificate_filename') ?? 'annual-convention-certificate.pdf');
 
                 return response()->streamDownload(static function () use ($response): void {
                     echo $response->getContent();

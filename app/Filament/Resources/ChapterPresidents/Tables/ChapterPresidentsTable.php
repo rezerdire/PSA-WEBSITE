@@ -27,6 +27,10 @@ class ChapterPresidentsTable
                     ->checkFileExistence(false)
                     ->circular()
                     ->imageSize(48),
+                TextColumn::make('leadershipTerm.name')
+                    ->label('Term')
+                    ->badge()
+                    ->sortable(),
                 TextColumn::make('region')
                     ->formatStateUsing(fn (string $state): string => Str::upper($state))
                     ->badge()

@@ -34,6 +34,11 @@ class LeadershipTerm extends Model
         return $this->hasMany(LeadershipOfficer::class)->orderBy('sort_order');
     }
 
+    public function chapterPresidents(): HasMany
+    {
+        return $this->hasMany(ChapterPresident::class)->orderBy('region')->orderBy('sort_order');
+    }
+
     public function scopePublished(Builder $query): void
     {
         $query->where('status', 'published');

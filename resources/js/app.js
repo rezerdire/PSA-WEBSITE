@@ -89,10 +89,26 @@ Alpine.data('leadershipProfiles', () => ({
     sectionItems(key) {
         return this.selected?.sections?.[key] ?? [];
     },
-    formatItem(item) {
-        return Object.entries(item)
-            .filter(([key, value]) => !['is_visible', 'sort_order', 'description'].includes(key) && value)
-            .map(([, value]) => value)
+    formatYears(item) {
+        if (item.start_year && item.end_year && item.start_year !== item.end_year) {
+            return `${item.start_year}–${item.end_year}`;
+        }
+
+        return item.start_year || item.end_year || '';
+    },
+    formatItem(item, sectionKey) {
+        const years = this.formatYears(item);
+        const values = {
+            education_and_training: [item.degree, item.field, item.institution, years],
+            professional_experience: [item.title, item.organization, years],
+            certifications: [item.name, item.issuer, item.year],
+            awards: [item.name, item.issuer, item.year],
+            publications: [item.title, item.venue, item.year],
+            memberships: [item.organization, item.role, item.year],
+        };
+
+        return (values[sectionKey] ?? [])
+            .filter(Boolean)
             .join(' · ');
     },
     open(opener, officer) {
@@ -100,7 +116,10 @@ Alpine.data('leadershipProfiles', () => ({
         this.opener = opener;
         this.selected = officer;
         this.closing = false;
-        this.$nextTick(() => this.$refs.dialog.showModal());
+        this.$nextTick(() => {
+            this.$refs.dialog.showModal();
+            this.$refs.closeButton.focus();
+        });
     },
     close() {
         if (this.closing) return;

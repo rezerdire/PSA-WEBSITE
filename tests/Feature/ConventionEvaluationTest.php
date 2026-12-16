@@ -14,17 +14,20 @@ beforeEach(function () {
 });
 
 test('unknown attendees cannot access the evaluation', function () {
+    $this->withoutMiddleware(Illuminate\Routing\Middleware\ThrottleRequests::class);
     $this->post(route('convention.evaluation.check'), ['psa_id' => 'unknown'])
         ->assertOk()->assertSee('could not find this PSA ID')->assertDontSee('Open Evaluation Form');
 });
 
 test('eligible attendees can open the evaluation', function () {
+    $this->withoutMiddleware(Illuminate\Routing\Middleware\ThrottleRequests::class);
     Http::fake(['sheets.example.test/*' => Http::response("PSA ID\nother\n")]);
     $this->post(route('convention.evaluation.check'), ['psa_id' => ' PSA-123 '])
         ->assertOk()->assertSee('Open Evaluation Form')->assertSee('Alex Example');
 });
 
 test('completed attendees can preview and download a certificate', function () {
+    $this->withoutMiddleware(ThrottleRequests::class);
     Http::fake(['sheets.example.test/*' => Http::response("PSA ID\nPSA-123\n")]);
     $this->post(route('convention.evaluation.check'), ['psa_id' => 'psa-123'])
         ->assertOk()->assertSee('Download certificate')->assertDontSee('Open Evaluation Form');
@@ -37,12 +40,14 @@ test('completed attendees can preview and download a certificate', function () {
 });
 
 test('certificate is denied until the evaluation is completed', function () {
+    $this->withoutMiddleware(Illuminate\Routing\Middleware\ThrottleRequests::class);
     Http::fake(['sheets.example.test/*' => Http::response("PSA ID\nother\n")]);
     $this->post(route('convention.evaluation.certificate'), ['psa_id' => 'psa-123'])->assertForbidden();
     $this->assertDatabaseCount('convention_certificate_downloads', 0);
 });
 
 test('response sheet failures never grant access', function () {
+    $this->withoutMiddleware(Illuminate\Routing\Middleware\ThrottleRequests::class);
     Http::fake(['sheets.example.test/*' => Http::response('bad header', 200)]);
     $this->post(route('convention.evaluation.check'), ['psa_id' => 'psa-123'])
         ->assertOk()->assertSee('could not verify the response sheet')->assertDontSee('Open Evaluation Form');
@@ -50,6 +55,7 @@ test('response sheet failures never grant access', function () {
 });
 
 test('missing configuration does not expose the form', function () {
+    $this->withoutMiddleware(Illuminate\Routing\Middleware\ThrottleRequests::class);
     config(['convention.evaluation_form_url' => null]);
     $this->post(route('convention.evaluation.check'), ['psa_id' => 'psa-123'])
         ->assertOk()->assertSee('not configured')->assertDontSee('Open Evaluation Form');
@@ -63,10 +69,12 @@ test('verification requests are rate limited', function () {
 });
 
 test('a PSA ID is required', function () {
+    $this->withoutMiddleware(Illuminate\Routing\Middleware\ThrottleRequests::class);
     $this->post(route('convention.evaluation.check'), ['psa_id' => ''])->assertSessionHasErrors('psa_id');
 });
 
 test('attendees without a complete name cannot access evaluation or certificates', function () {
+    $this->withoutMiddleware(Illuminate\Routing\Middleware\ThrottleRequests::class);
     ConventionAttendee::where('psa_id', 'psa-123')->update(['first_name' => null]);
     $this->post(route('convention.evaluation.check'), ['psa_id' => 'psa-123'])
         ->assertOk()->assertSee('complete your registration details')->assertDontSee('Open Evaluation Form');

@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\ChapterPresident;
+use App\Models\LeadershipTerm;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -18,6 +19,7 @@ class ChapterPresidentFactory extends Factory
     public function definition(): array
     {
         return [
+            'leadership_term_id' => LeadershipTerm::factory(),
             'region' => fake()->randomElement(['Luzon', 'Visayas', 'Mindanao']),
             'chapter_name' => fake()->city(),
             'president_name' => fake()->name(),

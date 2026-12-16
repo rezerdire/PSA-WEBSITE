@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'key' => 'annual-2026',
     'organizer' => 'Philippine Society of Anesthesiologists',
     'year' => '2026',
     'edition' => 'PSA 58th',

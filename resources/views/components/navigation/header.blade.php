@@ -26,10 +26,9 @@
                   <details class="nav-dropdown group/dropdown relative" @pointerenter="openOnHover($event)" @pointerleave="closeOnLeave($event)" @focusout="closeOnBlur($event)">
                     <summary class="flex min-h-11 cursor-pointer list-none items-center gap-1 rounded-md px-4 py-3 hover:bg-[var(--soft)] group-open/dropdown:bg-[var(--soft)]">CME Activities <svg class="h-4 w-4 fill-none stroke-current stroke-[1.8]" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
                     <div class="rounded-md bg-[var(--soft)] p-2 [&_a]:block [&_a]:rounded-lg [&_a]:p-3 [&_a:hover]:bg-[var(--surface)] min-[901px]:absolute min-[901px]:right-0 min-[901px]:top-full min-[901px]:w-56 min-[901px]:border min-[901px]:border-[var(--line)] min-[901px]:bg-[var(--surface)] min-[901px]:shadow-[var(--shadow)]">
-                        <a href="{{ route('convention.show') }}" @if(request()->routeIs('convention.show')) aria-current="page" @endif>Annual Convention</a>
-                        <a href="#">Tagisan ng Talino 2026</a>
-                        <a href="#">Research Forum 2026</a>
-                        <a href="#">Interesting Case 2026</a>
+                        <a href="{{ route('cme-activities.year', ['year' => 2026]) }}" @if(request()->routeIs('cme-activities.year') && request()->route('year') === '2026') aria-current="page" @endif>CME Activities 2026</a>
+                        <a href="{{ route('conventions.year', ['year' => 2026]) }}" @if(request()->routeIs('conventions.year')) aria-current="page" @endif>Conventions 2026</a>
+                        <a href="{{ route('cme-activities.year', ['year' => 2027]) }}" @if(request()->routeIs('cme-activities.year') && request()->route('year') === '2027') aria-current="page" @endif>CME Activities 2027</a>
                     </div>
                 </details>
 

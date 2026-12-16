@@ -2,8 +2,10 @@
 
 namespace App\Filament\Resources\LeadershipTerms;
 
+use App\Filament\Resources\LeadershipTerms\Pages\EditLeadershipTerm;
 use App\Filament\Resources\LeadershipTerms\Pages\ManageLeadershipTerms;
 use App\Filament\Resources\LeadershipTerms\RelationManagers\CategoriesRelationManager;
+use App\Filament\Resources\LeadershipTerms\RelationManagers\ChapterPresidentsRelationManager;
 use App\Filament\Resources\LeadershipTerms\RelationManagers\OfficersRelationManager;
 use App\Models\LeadershipTerm;
 use BackedEnum;
@@ -29,7 +31,7 @@ class LeadershipTermResource extends Resource
 
     protected static ?string $navigationLabel = 'Leadership terms';
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Organizational Structure';
+    protected static string|\UnitEnum|null $navigationGroup = 'Leadership';
 
     public static function form(Schema $schema): Schema
     {
@@ -78,6 +80,7 @@ class LeadershipTermResource extends Resource
         return [
             CategoriesRelationManager::class,
             OfficersRelationManager::class,
+            ChapterPresidentsRelationManager::class,
         ];
     }
 
@@ -85,6 +88,7 @@ class LeadershipTermResource extends Resource
     {
         return [
             'index' => ManageLeadershipTerms::route('/'),
+            'edit' => EditLeadershipTerm::route('/{record}/edit'),
         ];
     }
 }

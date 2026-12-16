@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class ConventionAttendee extends Model
 {
-    protected $fillable = ['psa_id', 'record_type', 'first_name', 'middle_name', 'last_name', 'payment_ref_no'];
+    protected $fillable = ['convention_key', 'psa_id', 'record_type', 'first_name', 'middle_name', 'last_name', 'payment_ref_no'];
 
     public function certificateDownloads(): HasMany
     {
