@@ -26,25 +26,26 @@
         .text-layer,
         .signature-layer { position: absolute; z-index: 1; inset: 0; }
         .centered { position: absolute; left: 10mm; width: 195.9mm; text-align: center; }
-        .organization { top: 42mm; font-size: 6.1mm; font-weight: 700; letter-spacing: .12mm; white-space: nowrap; }
-        .presents { top: 51mm; font-size: 4mm; font-style: italic; }
-        .title { top: 63mm; font-family: Times, 'Times New Roman', serif; font-size: 15mm; line-height: 1; font-weight: 400; font-style: italic; }
-        .to { top: 79mm; font-size: 4mm; font-style: italic; }
-        .recipient { top: 91mm; font-size: 7.6mm; line-height: 1; font-weight: 700; white-space: nowrap; }
-        .attendance { top: 103mm; font-size: 4mm; font-style: italic; }
-        .convention-name { top: 113mm; font-size: 6.6mm; line-height: 1; }
-        .theme-intro { top: 126mm; font-size: 4mm; font-style: italic; }
-        .theme { top: 136mm; font-size: 5.8mm; line-height: 1.03; font-style: italic; }
-        .theme strong { font-weight: 700; }
-        .venue { top: 158mm; font-size: 3.7mm; line-height: 1.12; font-style: italic; }
+        .organization { top: 41mm; font-size: 6.6mm; font-weight: 700; letter-spacing: .12mm; white-space: nowrap; }
+        .presents { top: 52mm; left: 0; width: 215.9mm; font-size: 4.9mm; line-height: 1; font-style: italic; text-align: center; }
+        .title { top: 63mm; font-family: Times, 'Times New Roman', serif; font-size: 15mm; line-height: 1; font-weight: 400; font-style: italic; letter-spacing: .7mm; }
+        .to { top: 82.5mm; left: 0; width: 215.9mm; font-size: 4.8mm; line-height: 1; font-style: italic; text-align: center; }
+        .recipient { top: 91mm; font-size: 8.1mm; line-height: 1; font-weight: 700; white-space: nowrap; }
+        .attendance { top: 103mm; font-size: 4.8mm; font-style: italic; }
+        .convention-name { top: 113mm; font-size: 8mm; line-height: 1; }
+        .theme-intro { top: 126mm; font-size: 4.8mm; font-style: italic; }
+        .theme { top: 136mm; font-size: 7.3mm; line-height: 1.03; font-style: italic; }
+        .theme strong { font-size: 7.5mm; font-weight: 700; font-style: italic; }
+        .theme-subtitle { font-style: normal; }
+        .venue { top: 163mm; font-size: 5mm; line-height: 1.12; font-style: italic; }
         .sig-table { position: absolute; left: 0; width: 215.9mm; border-collapse: collapse; table-layout: fixed; text-align: center; }
         .top-signatures { top: 211mm; }
         .bottom-signature { top: 239mm; }
         .certificate-details { top: 255mm; }
         .sig-cell { width: 50%; vertical-align: top; text-align: center; }
-        .sig-name { font-size: 3mm; line-height: 1.05; white-space: nowrap; }
-        .sig-title { font-size: 2.25mm; line-height: 1.1; }
-        .cpd { font-size: 2.25mm; line-height: 1.1; font-weight: 700; }
+        .sig-name { font-size: 4.8mm; line-height: 1.05; white-space: nowrap; }
+        .sig-title { font-size: 4.5mm; line-height: 1.1; }
+        .cpd { font-size: 3.2mm; line-height: 1.1; font-weight: 700; }
     </style>
 </head>
 <body>
@@ -60,7 +61,7 @@
             <div class="centered attendance">for having attended the</div>
             <div class="centered convention-name">PSA MIDYEAR CONVENTION {{ $convention['year'] }}</div>
             <div class="centered theme-intro">with the theme</div>
-            <div class="centered theme"><strong>BREAKING BARRIERS:</strong><br>ADVANCING ANESTHESIA<br>IN A RESOURCE - LIMITED ENVIRONMENT</div>
+            <div class="centered theme"><strong>BREAKING BARRIERS:</strong><br><span class="theme-subtitle">ADVANCING ANESTHESIA<br>IN A RESOURCE - LIMITED ENVIRONMENT</span></div>
             <div class="centered venue">held at KCC Events and Convention Center, {{ $convention['location'] }}<br>on {{ $convention['dates'] }}</div>
         </div>
 
