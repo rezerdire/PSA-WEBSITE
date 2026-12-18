@@ -1,4 +1,7 @@
 import { Livewire, Alpine } from '../../vendor/livewire/livewire/dist/livewire.esm';
+import Cropper from 'cropperjs';
+import 'cropperjs/dist/cropper.css';
+
 document.documentElement.classList.add('js');
 
 Alpine.data('siteNavigation', () => ({
@@ -202,6 +205,217 @@ Alpine.data('leadershipProfiles', () => ({
         this.selected = null;
         this.opener = null;
         this.closing = false;
+    },
+}));
+
+Alpine.data('memberPhotoCropper', () => ({
+    sourceUrl: '',
+    previewUrl: '',
+    committedFile: null,
+    committedPreviewUrl: '',
+    cropper: null,
+    modalOpen: false,
+    cropperReady: false,
+    imageError: false,
+    processing: false,
+    zoom: 1,
+    rotation: 0,
+
+    choose(event) {
+        const file = event.target.files?.[0];
+        if (! file) return;
+
+        this.cropper?.destroy();
+        this.cropper = null;
+        this.cropperReady = false;
+        this.imageError = false;
+        this.setPrepared(false);
+        this.releaseSource();
+        this.sourceUrl = URL.createObjectURL(file);
+        this.modalOpen = true;
+        document.body.classList.add('overflow-hidden');
+        this.$nextTick(() => {
+            this.mountCropper();
+            this.$refs.closeButton?.focus();
+        });
+    },
+
+    mountCropper() {
+        const image = this.$refs.cropImage;
+        if (! image) return;
+
+        const initialize = () => {
+            if (this.cropper || ! image.naturalWidth) return;
+
+            this.cropper = new Cropper(image, {
+            aspectRatio: 1,
+            viewMode: 1,
+            dragMode: 'move',
+            autoCropArea: 0.82,
+            responsive: true,
+            restore: false,
+            background: false,
+            guides: false,
+            center: true,
+            highlight: false,
+            cropBoxMovable: false,
+            cropBoxResizable: false,
+            toggleDragModeOnDblclick: false,
+            zoomOnWheel: true,
+            wheelZoomRatio: 0.08,
+            zoomOnTouch: true,
+            rotatable: true,
+            zoom: (event) => {
+                const ratio = event.detail?.ratio;
+                if (typeof ratio === 'number') this.zoom = Math.max(1, Math.min(3, ratio));
+            },
+                ready: () => {
+                    this.cropperReady = true;
+                    this.zoom = 1;
+                    this.rotation = 0;
+                },
+            });
+        };
+
+        if (image.complete && image.naturalWidth) {
+            initialize();
+        } else {
+            image.addEventListener('load', initialize, { once: true });
+        }
+    },
+
+    replacePhoto() {
+        this.$refs.picker?.click();
+    },
+
+    resetCrop() {
+        this.cropper?.reset();
+        this.zoom = 1;
+        this.rotation = 0;
+    },
+
+    zoomTo(value) {
+        this.zoom = Math.max(1, Math.min(3, Number(value)));
+        this.cropper?.zoomTo(this.zoom);
+    },
+
+    zoomBy(delta) {
+        this.zoomTo(this.zoom + delta);
+    },
+
+    rotateBy(degrees) {
+        this.rotation = Math.max(-180, Math.min(180, this.rotation + degrees));
+        this.cropper?.rotate(degrees);
+    },
+
+    setRotation(value) {
+        const next = Number(value);
+        this.cropper?.rotateTo(next);
+        this.rotation = next;
+    },
+
+    confirmCrop() {
+        if (! this.cropper || this.processing) return;
+
+        this.processing = true;
+        this.cropper.getCroppedCanvas({
+            width: 1024,
+            height: 1024,
+            imageSmoothingEnabled: true,
+            imageSmoothingQuality: 'high',
+            fillColor: getComputedStyle(document.documentElement).getPropertyValue('--page').trim() || '#f5f8fc',
+        }).toBlob((blob) => {
+            if (! blob) {
+                this.processing = false;
+                return;
+            }
+
+            const file = new File([blob], 'profile-photo.jpg', { type: 'image/jpeg', lastModified: Date.now() });
+            this.committedFile = file;
+            if (this.committedPreviewUrl) URL.revokeObjectURL(this.committedPreviewUrl);
+            this.committedPreviewUrl = URL.createObjectURL(blob);
+            this.previewUrl = this.committedPreviewUrl;
+            this.setFile(file);
+            this.setPrepared(true);
+            this.closeCropper();
+        }, 'image/jpeg', 0.94);
+    },
+
+    cancelCrop() {
+        this.closeCropper();
+        if (this.committedFile) {
+            this.setFile(this.committedFile);
+            this.previewUrl = this.committedPreviewUrl;
+            this.setPrepared(true);
+        } else {
+            this.clearFile();
+            this.previewUrl = '';
+            this.setPrepared(false);
+        }
+    },
+
+    closeCropper() {
+        this.cropper?.destroy();
+        this.cropper = null;
+        this.cropperReady = false;
+        this.modalOpen = false;
+        this.processing = false;
+        document.body.classList.remove('overflow-hidden');
+        this.releaseSource();
+        this.$nextTick(() => this.$refs.picker?.focus());
+    },
+
+    clearFile() {
+        this.setFile(null);
+        if (this.$refs.picker) this.$refs.picker.value = '';
+        if (this.committedPreviewUrl) URL.revokeObjectURL(this.committedPreviewUrl);
+        this.committedFile = null;
+        this.committedPreviewUrl = '';
+    },
+
+    resetAfterSave() {
+        this.cropper?.destroy();
+        this.cropper = null;
+        this.cropperReady = false;
+        this.modalOpen = false;
+        this.processing = false;
+        this.releaseSource();
+        if (this.committedPreviewUrl) URL.revokeObjectURL(this.committedPreviewUrl);
+        this.committedFile = null;
+        this.committedPreviewUrl = '';
+        this.previewUrl = '';
+        if (this.$refs.picker) this.$refs.picker.value = '';
+        if (this.$refs.livewireFile) this.$refs.livewireFile.value = '';
+        if (this.$refs.prepared) this.$refs.prepared.value = '0';
+        document.body.classList.remove('overflow-hidden');
+    },
+
+    releaseSource() {
+        if (this.sourceUrl) URL.revokeObjectURL(this.sourceUrl);
+        this.sourceUrl = '';
+    },
+
+    setFile(file) {
+        const input = this.$refs.livewireFile;
+        if (! input) return;
+
+        const transfer = new DataTransfer();
+        if (file) transfer.items.add(file);
+        input.files = transfer.files;
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+    },
+
+    setPrepared(value) {
+        const input = this.$refs.prepared;
+        if (! input) return;
+        input.value = value ? '1' : '0';
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+    },
+
+    destroy() {
+        this.cropper?.destroy();
+        this.releaseSource();
+        document.body.classList.remove('overflow-hidden');
     },
 }));
 

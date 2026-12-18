@@ -90,6 +90,7 @@ tests/
 - Follow installed Livewire discovery conventions.
 - Register additional route files explicitly.
 - Keep business rules outside views, routes, controllers, and Livewire.
+- Centralize authenticated member audit writes in `App\Services\ActivityLogService`; views and Filament tables consume read-only, permission-gated activity records.
 
 ## Operational Constraints
 - Initialize Alpine once via Livewire ESM and Vite.
@@ -99,6 +100,9 @@ tests/
 - Use a stable `APP_KEY`; disable production debugging.
 - Configure durable services for persistent state and asynchronous jobs.
 - Require approval for production infrastructure changes.
+
+## Audit trail
+Member activity logs live in MySQL, retain actor/member/resource context, outcome, request metadata, and redacted permitted before/after values. `membership.audit.view` is required for the member activity workflow; legacy SQL Server schema and data remain untouched.
 
 ## Verification
 - Enforce server-side validation and authorization.

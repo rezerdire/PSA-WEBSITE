@@ -10,10 +10,34 @@ use App\Http\Controllers\EventPosterController;
 use App\Http\Controllers\EventVideoController;
 use App\Http\Controllers\GalleryPhotoDownloadController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\MemberAuthController;
+use App\Http\Controllers\MemberPhotoController;
 use App\Http\Controllers\MembershipFormDownloadController;
 use App\Http\Controllers\OrganizationalStructureController;
 use App\Http\Controllers\RecentEventsController;
+use App\Livewire\Member\AccountSettings;
+use App\Livewire\Member\Dashboard;
 use Illuminate\Support\Facades\Route;
+
+Route::get('/member/login', [MemberAuthController::class, 'showLogin'])->name('member.login');
+Route::post('/member/login', [MemberAuthController::class, 'login'])->middleware('throttle:6,1')->name('member.login.store');
+Route::get('/member/activate', [MemberAuthController::class, 'showActivation'])->name('member.activate');
+Route::post('/member/activate', [MemberAuthController::class, 'activate'])->middleware('throttle:member-activation')->name('member.activate.store');
+Route::get('/member/forgot-password', [MemberAuthController::class, 'showForgotPassword'])->name('member.password.request');
+Route::post('/member/forgot-password', [MemberAuthController::class, 'sendResetLink'])->middleware('throttle:3,10')->name('member.password.email');
+Route::get('/member/reset-password/{token}', [MemberAuthController::class, 'showResetPassword'])->name('member.password.reset');
+Route::post('/member/reset-password', [MemberAuthController::class, 'resetPassword'])->middleware('throttle:6,1')->name('member.password.update');
+Route::post('/member/logout', [MemberAuthController::class, 'logout'])->middleware('auth')->name('member.logout');
+Route::get('/member/photo/{member}', MemberPhotoController::class)->middleware('auth')->name('member.photo');
+Route::get('/member/email/verify', fn () => view('member.verify-email'))->middleware('auth')->name('verification.notice');
+Route::post('/member/email/verification-notification', [MemberAuthController::class, 'sendVerificationCode'])
+    ->middleware(['auth', 'throttle:6,1'])
+    ->name('verification.send');
+Route::post('/member/email/verification-code', [MemberAuthController::class, 'verifyCode'])
+    ->middleware(['auth', 'throttle:6,1'])
+    ->name('verification.code');
+Route::get('/member', Dashboard::class)->middleware(['auth', 'verified'])->name('member.dashboard');
+Route::get('/member/settings', AccountSettings::class)->middleware(['auth', 'verified'])->name('member.settings');
 
 Route::get('/about-us/chapter-presidents', ChapterPresidentController::class)->name('chapter-presidents');
 Route::get('/about-us/office-and-board', OrganizationalStructureController::class)->name('office-and-board');

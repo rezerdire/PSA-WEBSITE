@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\ConventionAttendee;
 use App\Models\ConventionCertificateDownload;
+use App\Models\Member;
+use App\Services\ActivityLogService;
 use App\Services\ConventionCertificate;
 use App\Services\ConventionEvaluationResponses;
 use App\Support\PsaId;
@@ -14,6 +16,8 @@ use RuntimeException;
 
 class ConventionEvaluationController extends Controller
 {
+    public function __construct(private readonly ActivityLogService $activityLogs) {}
+
     public function show(): Response
     {
         return $this->showFor('convention', 'convention.evaluation', 'convention.evaluation.check', 'convention.evaluation.certificate', 'convention.show');
@@ -113,6 +117,11 @@ class ConventionEvaluationController extends Controller
         $response = $certificate->create($attendee, $preview, $configKey);
         if (! $preview) {
             ConventionCertificateDownload::create(['convention_attendee_id' => $attendee->id, 'download_source' => 'attendee', 'created_at' => now()]);
+            $memberUser = auth()->user();
+            if ($memberUser?->member_id) {
+                $member = Member::query()->where('member_id_no', $attendee->psa_id)->first();
+                $this->activityLogs->record($memberUser, 'certificate.downloaded', 'Convention certificate downloaded.', $attendee, $member);
+            }
         }
 
         return $response;
