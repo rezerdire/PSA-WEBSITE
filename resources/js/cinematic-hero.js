@@ -88,7 +88,7 @@ export function initCinematicHero(hero) {
                     start: 'clamp(top top)',
                     end: () => `+=${window.innerHeight * (window.matchMedia('(max-width: 600px)').matches ? 1.2 : 2)}`,
                     pin: true,
-                    scrub: 0.55,
+                    scrub: window.matchMedia('(max-width: 600px)').matches ? true : 0.55,
                     refreshPriority: 1,
                     invalidateOnRefresh: true,
                 },

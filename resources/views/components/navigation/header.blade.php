@@ -5,7 +5,14 @@
             <span class="max-[390px]:hidden">Philippine Society of<br><strong class="text-sm">Anesthesiologists</strong></span>
         </a>
         <details class="navigation group" x-data="siteNavigation" @click="follow($event)" @keydown.escape.window="escape($event)" open>
-            <summary class="menu-toggle flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-md px-3 text-sm font-bold hover:bg-[var(--soft)] group-open:bg-[var(--soft)] min-[901px]:hidden">Menu <svg class="h-[18px] w-[18px] fill-none stroke-current stroke-[1.8]" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></summary>
+            <summary x-ref="menuTrigger" @click="toggleMobile($event)" class="menu-toggle group/menu flex min-h-11 cursor-pointer list-none items-center gap-3 rounded-md px-3 text-sm font-bold hover:bg-[var(--soft)] group-open:bg-[var(--soft)] min-[901px]:hidden" :aria-expanded="$store.mobileMenu.open.toString()">
+                <span>Menu</span>
+                <span class="relative grid h-5 w-5 place-items-center" aria-hidden="true">
+                    <span class="absolute h-px w-5 origin-center bg-current transition-transform duration-300" :class="$store.mobileMenu.open ? 'rotate-45' : '-translate-y-1.5'"></span>
+                    <span class="absolute h-px w-5 bg-current transition-opacity duration-200" :class="$store.mobileMenu.open ? 'opacity-0' : 'opacity-100'"></span>
+                    <span class="absolute h-px w-5 origin-center bg-current transition-transform duration-300" :class="$store.mobileMenu.open ? '-rotate-45' : 'translate-y-1.5'"></span>
+                </span>
+            </summary>
             <nav class="absolute inset-x-0 top-[calc(100%+.6rem)] hidden max-h-[calc(100vh-100px)] flex-col gap-1 overflow-auto overscroll-contain rounded-md border border-[var(--line)] bg-[var(--surface)] p-4 text-sm font-semibold shadow-[var(--shadow)] group-open:flex min-[901px]:static min-[901px]:flex min-[901px]:max-h-none min-[901px]:flex-row min-[901px]:items-center min-[901px]:overflow-visible min-[901px]:border-0 min-[901px]:bg-transparent min-[901px]:p-0 min-[901px]:shadow-none" aria-label="Main navigation">
                 <a class="flex min-h-11 items-center rounded-md px-4 py-3 hover:bg-[var(--soft)] {{ request()->routeIs('home') ? 'bg-[var(--soft)]' : '' }}" href="{{ url('/') }}" @if(request()->routeIs('home')) aria-current="page" @endif>Home</a>
                 <a class="flex min-h-11 items-center rounded-md px-4 py-3 hover:bg-[var(--soft)] {{ request()->routeIs('gallery') ? 'bg-[var(--soft)]' : '' }}" href="{{ route('gallery') }}" @if(request()->routeIs('gallery')) aria-current="page" @endif>Photos</a>

@@ -42,7 +42,29 @@ class ConventionAttendeeResource extends Resource
 
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-user-group';
 
-    protected static ?string $navigationLabel = 'Convention attendees';
+    protected static ?string $navigationLabel = 'Annual Attendees 2026';
+
+    protected static string|\UnitEnum|null $navigationGroup = 'Conventions';
+
+    public static function conventionKey(): string
+    {
+        return 'annual-2026';
+    }
+
+    public static function conventionLabel(): string
+    {
+        return 'Annual Attendees 2026';
+    }
+
+    public static function getEloquentQuery(): Builder
+    {
+        return parent::getEloquentQuery()->where('convention_key', static::conventionKey());
+    }
+
+    public static function tableHeaderActions(): array
+    {
+        return [CreateAction::make(), static::importAction()];
+    }
 
     public static function form(Schema $schema): Schema
     {
@@ -50,8 +72,7 @@ class ConventionAttendeeResource extends Resource
             Select::make('convention_key')
                 ->label('Convention')
                 ->options([
-                    'annual-2026' => 'Annual Convention 2026',
-                    'midyear-2026' => 'Midyear Convention 2026',
+                    static::conventionKey() => static::conventionLabel(),
                 ])
                 ->required()
                 ->default('annual-2026'),
@@ -91,7 +112,9 @@ class ConventionAttendeeResource extends Resource
             ->columns([
                 TextColumn::make('convention_key')
                     ->label('Convention')
-                    ->formatStateUsing(fn (string $state): string => str($state)->replace('-', ' ')->title()->toString())
+                    ->formatStateUsing(fn (string $state): string => $state === static::conventionKey()
+                        ? static::conventionLabel()
+                        : str($state)->replace('-', ' ')->title()->toString())
                     ->badge()
                     ->sortable(),
                 TextColumn::make('psa_id')
@@ -122,8 +145,7 @@ class ConventionAttendeeResource extends Resource
                 SelectFilter::make('convention_key')
                     ->label('Convention')
                     ->options([
-                        'annual-2026' => 'Annual Convention 2026',
-                        'midyear-2026' => 'Midyear Convention 2026',
+                        static::conventionKey() => static::conventionLabel(),
                     ]),
                 SelectFilter::make('record_type')
                     ->label('Member type')
@@ -160,7 +182,7 @@ class ConventionAttendeeResource extends Resource
                         }),
                     )),
             ])
-            ->headerActions([CreateAction::make(), self::importAction(), self::midyearImportAction()])
+            ->headerActions(static::tableHeaderActions())
             ->recordActions([
                 EditAction::make(),
                 self::viewDownloadAttemptsAction(),
@@ -179,10 +201,9 @@ class ConventionAttendeeResource extends Resource
                 Select::make('convention_key')
                     ->label('Convention')
                     ->options([
-                        'annual-2026' => 'Annual Convention 2026',
-                        'midyear-2026' => 'Midyear Convention 2026',
+                        static::conventionKey() => static::conventionLabel(),
                     ])
-                    ->default('annual-2026')
+                    ->default(static::conventionKey())
                     ->required(),
                 Select::make('type')
                     ->label('CSV format')
@@ -253,7 +274,7 @@ class ConventionAttendeeResource extends Resource
         return Action::make('importMidyear')
             ->label('Import Midyear CSVs')
             ->icon('heroicon-o-arrow-up-tray')
-            ->modalHeading('Merge Midyear Convention 2026 CSVs')
+            ->modalHeading('Merge Midyear Attendees 2026 CSVs')
             ->form([
                 FileUpload::make('registration')
                     ->label('Registration CSV')

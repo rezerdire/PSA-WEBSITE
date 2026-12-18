@@ -5,14 +5,14 @@
     $compact = $variant === 'compact';
 @endphp
 
-<article class="group flex h-full flex-col overflow-hidden rounded-md border border-[var(--line)] bg-[var(--soft)] transition duration-300 ease-out hover:-translate-y-1 hover:border-[var(--accent)] hover:shadow-[0_18px_45px_-30px_var(--ink)]">
+<article class="group flex h-full flex-col overflow-hidden rounded-md border border-[var(--line)] bg-[var(--soft)] transition duration-300 ease-out hover:-translate-y-1 hover:border-[var(--accent)] hover:shadow-[0_18px_45px_-30px_var(--ink)] {{ $featured && $announcement->photo_path ? 'lg:flex-row' : '' }}">
     @if ($announcement->photo_path)
-        <a href="{{ route('announcements.show', $announcement) }}" aria-label="Read {{ $announcement->title }}" class="flex items-center justify-center bg-[var(--surface)] p-3 {{ $featured ? 'min-h-64 sm:min-h-80' : 'min-h-48 sm:min-h-56' }}">
+        <a href="{{ route('announcements.show', $announcement) }}" aria-label="Read {{ $announcement->title }}" class="flex items-center justify-center bg-[var(--surface)] p-3 {{ $featured ? 'min-h-64 sm:min-h-80 lg:min-h-full lg:w-[42%] lg:shrink-0' : 'min-h-48 sm:min-h-56' }}">
             <img src="{{ route('announcements.photo', ['announcement' => $announcement, 'variant' => 'display']) }}" alt="{{ $announcement->photo_alt ?: $announcement->title }}" width="{{ $announcement->photo_width }}" height="{{ $announcement->photo_height }}" loading="lazy" decoding="async" class="max-h-[28rem] w-full object-contain transition duration-500 group-hover:scale-[1.015]">
         </a>
     @endif
 
-    <div class="flex flex-1 flex-col gap-5 p-6 sm:p-8">
+    <div class="flex flex-1 flex-col gap-5 p-6 sm:p-8 {{ $featured && $announcement->photo_path ? 'lg:w-[58%]' : '' }}">
         <div class="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-semibold uppercase tracking-[.14em] text-[var(--accent)]">
             <span>{{ $announcement->category }}</span>
             @if ($announcement->priority === 'urgent')

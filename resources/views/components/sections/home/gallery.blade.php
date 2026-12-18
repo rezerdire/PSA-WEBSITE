@@ -11,10 +11,17 @@
 
             <div class="grid auto-rows-[10rem] grid-cols-2 gap-3 sm:auto-rows-[12rem] sm:gap-4 lg:grid-cols-4" data-home-reveal>
                 @foreach ($galleryPhotos as $photo)
-                    <a href="{{ route('gallery', ['photo' => $photo->id]) }}" class="group relative min-h-0 overflow-hidden rounded-md border border-[var(--line)] bg-[var(--soft)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] {{ $loop->first ? 'col-span-2 row-span-2' : '' }}" aria-label="View {{ $photo->title ?: $photo->original_filename }} in the photo gallery">
-                        <img src="{{ $photo->url($loop->first ? 'original' : 'thumbnail') }}" alt="{{ $photo->alt_text ?: $photo->title ?: $photo->original_filename }}" width="{{ $photo->width }}" height="{{ $photo->height }}" class="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105" loading="{{ $loop->first ? 'eager' : 'lazy' }}" decoding="async">
-                        <span class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-4 pt-10 text-sm font-semibold text-white opacity-0 transition duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 max-sm:opacity-100">
-                            <span class="block truncate">{{ $photo->title ?: $photo->original_filename }}</span>
+                    @php
+                        $photoLabel = $photo->title ?: implode(' · ', array_filter([
+                            $photo->album?->title ?: 'PSA Gallery',
+                            $photo->category?->name ?: 'Society moments',
+                            str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT),
+                        ]));
+                    @endphp
+                    <a href="{{ route('gallery', ['photo' => $photo->id]) }}" class="group relative min-h-0 overflow-hidden rounded-md border border-[var(--line)] bg-[var(--soft)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] {{ $loop->first ? 'col-span-2 row-span-2' : '' }}" aria-label="View {{ $photoLabel }} in the photo gallery">
+                        <img src="{{ $photo->url($loop->first ? 'original' : 'thumbnail') }}" alt="{{ $photo->alt_text ?: $photoLabel }}" width="{{ $photo->width }}" height="{{ $photo->height }}" class="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105" loading="{{ $loop->first ? 'eager' : 'lazy' }}" decoding="async">
+                        <span class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-4 pt-10 text-sm font-semibold text-white opacity-0 transition duration-300 ease-out group-hover:opacity-100 group-focus-visible:opacity-100 max-sm:opacity-100">
+                            <span class="block truncate">{{ $photoLabel }}</span>
                             @if ($photo->album)
                                 <span class="mt-1 block truncate text-xs font-normal text-white/75">{{ $photo->album->title }}</span>
                             @endif

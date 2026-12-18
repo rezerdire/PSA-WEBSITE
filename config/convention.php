@@ -8,6 +8,12 @@ return [
     'title' => 'Annual Convention & Post Graduate Course',
     'theme' => 'Beyond the Operating Room: Innovation, Safety, Excellence',
     'background_image' => 'images/backgrounds/annual-convention/photowall.webp',
+    'poster' => [
+        'path' => 'images/backgrounds/annual-convention/annualposter.webp',
+        'alt' => 'Official PSA 58th Annual Convention and Post Graduate Course poster',
+        'width' => 1568,
+        'height' => 882,
+    ],
     'dates' => 'November 25–27, 2026',
     'venue' => 'Marriott Grand Ballroom',
     'location' => 'Pasay City',

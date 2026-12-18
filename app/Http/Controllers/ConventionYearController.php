@@ -32,6 +32,7 @@ class ConventionYearController extends Controller
                 'dates' => $hasAnnualDetails ? $annualConvention['dates'] : null,
                 'venue' => $hasAnnualDetails ? $annualConvention['venue'] : null,
                 'location' => $hasAnnualDetails ? $annualConvention['location'] : null,
+                'poster' => $hasAnnualDetails ? $annualConvention['poster'] : null,
                 'route' => $hasAnnualDetails ? route('convention.show') : null,
             ],
         ]);

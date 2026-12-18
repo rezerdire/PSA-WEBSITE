@@ -11,6 +11,12 @@ Alpine.data('siteNavigation', () => ({
     destroy() {
         this.mobile.removeEventListener('change', this.sync);
     },
+    toggleMobile(event) {
+        if (this.mobile.matches) {
+            event.preventDefault();
+            this.$store.mobileMenu.toggle(event.currentTarget);
+        }
+    },
     follow(event) {
         if (this.mobile.matches && event.target.closest('a')) this.$el.open = false;
     },
@@ -46,6 +52,68 @@ Alpine.store('theme', {
         try { localStorage.setItem('psa-theme', theme); } catch {}
     },
 });
+
+Alpine.store('mobileMenu', {
+    open: false,
+    opener: null,
+    activeGroup: null,
+    toggle(opener) {
+        if (this.open) {
+            this.close();
+            return;
+        }
+
+        this.opener = opener;
+        this.open = true;
+    },
+    close() {
+        this.open = false;
+        this.activeGroup = null;
+    },
+    toggleGroup(group) {
+        this.activeGroup = this.activeGroup === group ? null : group;
+    },
+});
+
+Alpine.data('mobileNavigation', () => ({
+    init() {
+        this.$watch('$store.mobileMenu.open', (open) => {
+            document.body.classList.toggle('overflow-hidden', open);
+
+            if (open) {
+                this.$nextTick(() => this.$refs.close?.focus());
+            } else {
+                this.$nextTick(() => this.$store.mobileMenu.opener?.focus());
+            }
+        });
+
+        this.sync = () => {
+            if (window.matchMedia('(min-width: 901px)').matches) this.$store.mobileMenu.close();
+        };
+        window.addEventListener('resize', this.sync);
+    },
+    destroy() {
+        document.body.classList.remove('overflow-hidden');
+        window.removeEventListener('resize', this.sync);
+    },
+    focusables() {
+        return [...this.$el.querySelectorAll('a[href], button:not([disabled])')].filter((element) => element.offsetParent !== null);
+    },
+    trapFocus(event) {
+        const focusable = this.focusables();
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (!first || !last) return;
+        if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+        }
+    },
+}));
 
 Alpine.data('posterViewer', () => ({
     src: '',

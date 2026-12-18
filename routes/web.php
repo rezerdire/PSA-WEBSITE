@@ -8,6 +8,7 @@ use App\Http\Controllers\ConventionEvaluationController;
 use App\Http\Controllers\ConventionYearController;
 use App\Http\Controllers\EventPosterController;
 use App\Http\Controllers\EventVideoController;
+use App\Http\Controllers\GalleryPhotoDownloadController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MembershipFormDownloadController;
 use App\Http\Controllers\OrganizationalStructureController;
@@ -17,6 +18,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/about-us/chapter-presidents', ChapterPresidentController::class)->name('chapter-presidents');
 Route::get('/about-us/office-and-board', OrganizationalStructureController::class)->name('office-and-board');
 Route::get('/gallery', fn () => view('pages.gallery'))->name('gallery');
+Route::get('/gallery/photos/{photo}/download', GalleryPhotoDownloadController::class)->name('gallery.photos.download');
 Route::redirect('/Gallery', '/gallery', 301);
 Route::get('/recent-events', RecentEventsController::class)->name('recent-events');
 Route::get('/cme-activities/{year}', CmeActivitiesController::class)

@@ -20,7 +20,7 @@ class ConventionCertificate
 
         if ($configKey === 'midyear') {
             $pdf = Pdf::loadView('pdf.midyear-certificate', [
-                'template' => $this->templateData('images/CERTHEAD.jpg', true, false),
+                'template' => $this->templateData('midyear_certificate_background.jpg', false, false),
                 'fontPath' => str_replace('\\', '/', resource_path('fonts/Roboto-Regular.ttf')),
                 'psa_id' => $attendee->psa_id,
                 'first_name' => mb_strtoupper((string) $attendee->first_name),

@@ -17,9 +17,9 @@ class AdministrationOverview extends StatsOverviewWidget
     {
         return [
             Stat::make('Events & programs', Event::count())->description('Manage publishing and posters')->url(route('filament.admin.resources.events.index')),
-            Stat::make('Convention attendees', ConventionAttendee::count())->description('Manage attendee records')->url(route('filament.admin.resources.convention-attendees.index')),
-            Stat::make('Downloads prepared', ConventionCertificateDownload::count())->description('Open attendee certificate activity')->url(route('filament.admin.resources.convention-attendees.index')),
-            Stat::make('Legacy attempts', LegacyCertificateAttempt::count())->description('Open attendee certificate activity')->url(route('filament.admin.resources.convention-attendees.index')),
+            Stat::make('Convention attendees', ConventionAttendee::count())->description('Manage attendee records')->url(route('filament.admin.resources.annual-attendees.index')),
+            Stat::make('Downloads prepared', ConventionCertificateDownload::count())->description('Open attendee certificate activity')->url(route('filament.admin.resources.annual-attendees.index')),
+            Stat::make('Legacy attempts', LegacyCertificateAttempt::count())->description('Open attendee certificate activity')->url(route('filament.admin.resources.annual-attendees.index')),
         ];
     }
 }

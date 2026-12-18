@@ -50,13 +50,13 @@ export function initHomeMotion() {
             if (conditions.desktop) {
                 gsap.from(grid.children, {
                     x: (index) => index === 0 ? -22 : 22,
-                    y: 16, opacity: 0.7, duration: 0.7, stagger: 0.1, ease: 'power3.out',
+                    y: 16, opacity: 1, duration: 0.7, stagger: 0.1, ease: 'power3.out',
                     scrollTrigger: entrance(grid),
                 });
             } else {
                 gsap.utils.toArray(grid.children).forEach((item) => {
                     gsap.from(item, {
-                        y: 22, opacity: 0.7, duration: 0.65, ease: 'power3.out',
+                        y: 22, opacity: 1, duration: 0.65, ease: 'power3.out',
                         scrollTrigger: entrance(item),
                     });
                 });

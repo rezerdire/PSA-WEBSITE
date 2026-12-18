@@ -2,11 +2,18 @@
     $count = $announcements->count();
     $visibleAnnouncements = $announcements->take(5);
     $hasMoreAnnouncements = $count > 5;
+    $urgentAnnouncement = $announcements->firstWhere('priority', 'urgent');
 @endphp
 
 @if ($count > 0)
     <section class="home-section bg-[var(--surface)] text-[var(--ink)]" aria-labelledby="announcements-title">
         <div class="mx-auto w-[min(1200px,calc(100%-2rem))]">
+            @if ($urgentAnnouncement)
+                <a href="{{ route('announcements.show', $urgentAnnouncement) }}" class="mb-6 flex min-h-14 items-center justify-between gap-4 rounded-md border border-[#e0a126]/60 bg-[#fff6dc] px-5 py-4 text-[#6b4b00] shadow-[0_12px_30px_rgba(224,161,38,.12)] transition hover:border-[#b87b00] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b87b00]">
+                    <span class="flex items-center gap-3"><span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#e0a126] font-bold text-white" aria-hidden="true">!</span><span><span class="block text-xs font-semibold uppercase tracking-[.16em]">Urgent member notice</span><span class="mt-1 block font-semibold">{{ $urgentAnnouncement->title }}</span></span></span>
+                    <span aria-hidden="true" class="text-xl">→</span>
+                </a>
+            @endif
             <div data-home-reveal class="mb-10 flex flex-wrap items-end justify-between gap-5 border-b border-[var(--line)] pb-7">
                 <div>
                     <h2 id="announcements-title" class="text-[clamp(2.5rem,5vw,4.75rem)] leading-[1.05] font-semibold tracking-[-.04em]">Announcements.</h2>

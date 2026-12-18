@@ -1,4 +1,4 @@
-<section class="home-section bg-[var(--page)]" aria-label="Mission, vision and shared values">
+<section id="about" class="home-section bg-[var(--page)]" aria-label="Mission, vision and shared values">
     <div class="mx-auto grid w-[min(1200px,calc(100%-2rem))] gap-4 lg:grid-cols-12">
         <article class="rounded-md border border-[var(--card-line)] bg-[var(--profile-surface)] p-7 text-[var(--profile-on)] shadow-[0_18px_45px_rgba(15,75,93,.16)] sm:p-10 lg:col-span-7" data-home-reveal="left">
             <h2 class="text-2xl font-semibold">Mission</h2>

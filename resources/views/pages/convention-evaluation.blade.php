@@ -1,7 +1,7 @@
 <x-layouts.app :title="'Convention Evaluation | '.$convention['organizer']">
     <div class="mx-auto w-[min(1440px,calc(100%-2rem))] pb-20 pt-32 sm:pb-28 sm:pt-36">
-        <div class="grid overflow-hidden rounded-md border border-[var(--line)] bg-[var(--surface)] lg:grid-cols-[35fr_65fr]">
-            <x-sections.convention.identity :convention="$convention" />
+        <div class="grid overflow-hidden rounded-md border border-[var(--line)] bg-[var(--surface)] lg:grid-cols-[40.5fr_59.5fr]">
+            <x-sections.convention.identity :convention="$convention" :poster-only="$convention['key'] === 'midyear-2026'" />
             <section class="min-w-0 px-6 py-9 sm:px-12 sm:py-14 lg:px-10 xl:px-16" aria-labelledby="evaluation-title">
                 <a href="{{ $portalUrl }}" class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[var(--accent)] underline underline-offset-4"><svg class="h-5 w-5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6"/></svg>Back to convention portal</a>
                 <h1 id="evaluation-title" class="mt-5 text-[clamp(2.15rem,4vw,4rem)] leading-[1.05] font-semibold tracking-[-.04em]">Convention Evaluation</h1>
